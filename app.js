@@ -135,7 +135,9 @@ if (window.gsap && window.ScrollTrigger) {
       .fromTo('.hero-card', { clipPath: 'inset(14% 10% 14% 10% round 32px)' },
         { clipPath: 'inset(0% 0% 0% 0% round 32px)', duration: 1.5, ease: 'expo.inOut', clearProps: 'clipPath' }, 0.1)
       .from('.scene .layer', { y: 60, opacity: 0, duration: 1.4, stagger: .1 }, 0.4)
-      .from('.badge-float, .hero-card-foot', { y: 20, opacity: 0, duration: .9, stagger: .1 }, 1);
+      .from('.badge-float, .hero-card-foot', { y: 20, opacity: 0, duration: .9, stagger: .1 }, 1)
+      .from('.scene-panel', { y: 30, opacity: 0, duration: 1.1 }, 1.1)
+      .from('.sp-row', { x: -16, opacity: 0, duration: .8, stagger: .12 }, 1.3);
 
     // Badge melayang pelan
     gsap.to('.b1', { y: -8, duration: 2.8, repeat: -1, yoyo: true, ease: 'sine.inOut' });
@@ -173,6 +175,15 @@ if (window.gsap && window.ScrollTrigger) {
     gsap.fromTo(curve, { strokeDasharray: len, strokeDashoffset: len }, {
       strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut',
       scrollTrigger: { trigger: '.dashboard', start: 'top 75%', once: true }
+    });
+
+    // Kartu statistik: meter terisi & angka menghitung naik
+    gsap.from('.meter i', { scaleX: 0, duration: 1.4, stagger: .12, ease: 'expo.out',
+      scrollTrigger: { trigger: '.stats', start: 'top 85%', once: true } });
+    document.querySelectorAll('.stat b[data-count]').forEach(el => {
+      const end = Number(el.dataset.count), o = { v: 0 };
+      gsap.to(o, { v: end, duration: 1.4, ease: 'power2.out', onUpdate: () => { el.textContent = Math.round(o.v); },
+        scrollTrigger: { trigger: '.stats', start: 'top 85%', once: true } });
     });
 
     return () => { h1.innerHTML = h1HTML; statement.innerHTML = stHTML; h1.removeAttribute('aria-label'); statement.removeAttribute('aria-label'); };
