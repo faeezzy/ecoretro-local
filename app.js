@@ -35,7 +35,7 @@ const spy = new IntersectionObserver(entries => {
     });
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
-document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+document.querySelectorAll('main section[id], #layanan').forEach(s => spy.observe(s));
 
 /* =========================================================
    2. Grafik pemakaian (contoh data, kWh) dengan sumbu dan satuan
@@ -201,9 +201,8 @@ function setPose(i) {
 setPose(0);
 
 /* =========================================================
-   6. Animasi (GSAP lokal). Sekitar lima momen: preloader, judul hero per baris,
-   foto hero yang membuka, kalimat yang terisi warna, kartu layanan bertirai,
-   cara kerja yang menempel. Tanpa parallax dan tanpa animasi per kata.
+   6. Animasi (GSAP lokal). Preloader, adegan foto penuh dengan lapisan cutout
+   (parallax), jeda yang memunculkan kata-kata, cara kerja yang menempel.
    Jika pengunjung memilih "kurangi gerak", semuanya tampil diam.
    ========================================================= */
 const root = document.documentElement;
@@ -220,8 +219,10 @@ if (window.gsap && window.ScrollTrigger) {
     // --- Preloader lalu intro hero
     const heroIntro = () => {
       const tl = gsap.timeline();
-      tl.from('h1 .line > span', { yPercent: 110, duration: 1, stagger: .12, ease: 'power4.out' })
-        .from('.hero-in', { y: 24, opacity: 0, duration: .9, stagger: .08, ease: 'power3.out' }, '-=.7');
+      tl.from('.scene-hero .scene-bg img', { scale: 1.3, duration: 1.6, ease: 'power3.out' })
+        .from('.scene-hero .cut', { opacity: 0, scale: .6, duration: .9, stagger: .07, ease: 'back.out(1.6)' }, .2)
+        .from('h1 .line > span', { yPercent: 110, duration: 1, stagger: .12, ease: 'power4.out' }, .1)
+        .from('.hero-in', { y: 24, opacity: 0, duration: .9, stagger: .08, ease: 'power3.out' }, .4);
       return tl;
     };
     const pre = document.querySelector('.preloader');
@@ -238,30 +239,30 @@ if (window.gsap && window.ScrollTrigger) {
       heroIntro();
     }
 
-    // --- Foto hero membuka dari kotak lebih kecil saat di-scroll
-    gsap.fromTo('.hero-media .media-clip', { clipPath: 'inset(0% 9% 0% 9% round 40px)' }, {
-      clipPath: 'inset(0% 0% 0% 0% round 28px)', ease: 'none',
-      scrollTrigger: { trigger: '.hero-media', start: 'top 95%', end: 'top 25%', scrub: .6 }
-    });
-    gsap.fromTo('.hero-media img', { scale: 1.18 }, {
-      scale: 1, ease: 'none',
-      scrollTrigger: { trigger: '.hero-media', start: 'top 95%', end: 'bottom top', scrub: .6 }
+    // --- Parallax: foto latar bergerak pelan, cutout bergerak lebih cepat (beda tiap lapisan)
+    gsap.utils.toArray('.scene').forEach(scene => {
+      const isHero = scene.classList.contains('scene-hero');
+      const range = { trigger: scene, start: isHero ? 'top top' : 'top bottom', end: 'bottom top', scrub: true };
+      gsap.fromTo(scene.querySelector('.scene-bg img'), { yPercent: isHero ? 0 : -6, scale: 1.08 }, { yPercent: 6, scale: 1.08, ease: 'none', scrollTrigger: range });
+      scene.querySelectorAll('.cut').forEach(cut => {
+        const speed = parseFloat(cut.dataset.speed) || 1;
+        gsap.fromTo(cut, { y: isHero ? 0 : speed * 120 }, { y: -speed * 180, rotation: (speed - 1) * 12, ease: 'none', scrollTrigger: range });
+      });
+      if (isHero) {
+        gsap.to('.scene-copy', { y: -120, opacity: 0, ease: 'none', scrollTrigger: { trigger: scene, start: 'top top', end: 'bottom 30%', scrub: true } });
+      } else {
+        gsap.from(scene.querySelector('.scene-card'), { y: 120, opacity: 0, ease: 'none', scrollTrigger: { trigger: scene, start: 'top 85%', end: 'top 15%', scrub: true } });
+      }
     });
 
-    // --- Kalimat besar terisi warna baris demi baris mengikuti scroll
-    gsap.utils.toArray('.st-line').forEach(line => gsap.fromTo(line, { color: '#AEAEB2' }, {
-      color: '#1D1D1F', ease: 'none',
-      scrollTrigger: { trigger: line, start: 'top 80%', end: 'top 50%', scrub: true }
-    }));
-
-    // --- Kartu layanan: tirai membuka + foto mengecil pelan
-    gsap.utils.toArray('.svc').forEach(card => {
-      const clip = card.querySelector('.media-clip');
-      const inner = clip.querySelector('img, .dashboard');
-      const tl = gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 80%', once: true } });
-      tl.fromTo(clip, { clipPath: 'inset(100% 0% 0% 0% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.1, ease: 'power4.inOut' })
-        .from(inner, { scale: 1.2, duration: 1.4, ease: 'power3.out' }, 0)
-        .from(card.querySelector('.svc-body'), { y: 30, opacity: 0, duration: .8, ease: 'power3.out' }, .5);
+    // --- Jeda: cutout kecil menempel di layar, ruang kosong, lalu kata-kata muncul satu per satu
+    gsap.utils.toArray('.pause').forEach(pause => {
+      const lines = pause.querySelectorAll('.p-line');
+      const tl = gsap.timeline({ scrollTrigger: { trigger: pause, start: 'top top', end: '+=' + (90 + lines.length * 35) + '%', pin: true, scrub: .5 } });
+      tl.fromTo(pause.querySelector('.pause-cut'), { scale: 1.8, rotation: -8 }, { scale: 1, rotation: 0, duration: 1, ease: 'power2.out' })
+        .to({}, { duration: .5 }) // ruang kosong sebentar
+        .fromTo(lines, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .6, stagger: .6, ease: 'power2.out' })
+        .to({}, { duration: .6 });
     });
 
     // --- Foto "Untuk siapa" melebar dari kartu jadi selebar layar
