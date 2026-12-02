@@ -211,6 +211,40 @@ function endIntro() {
   try { sessionStorage.setItem('er-intro', '1'); } catch (e) { /* abaikan */ }
 }
 
+/* =========================================================
+   Potongan foto: [kiri, atas, lebar, tinggi (dalam %), kecepatan parallax]
+   ========================================================= */
+const SLICE_LAYOUTS = {
+  a: [[0, 0, 38, 56, .35], [38, 0, 34, 42, 1], [72, 0, 28, 62, .55], [0, 56, 24, 44, 1.25], [24, 42, 48, 58, .15], [72, 62, 28, 38, .9]],
+  b: [[0, 0, 56, 48, .6], [56, 0, 44, 32, .2], [56, 32, 44, 68, 1.1], [0, 48, 30, 52, .3], [30, 48, 26, 52, 1.35]],
+  c: [[0, 0, 30, 100, .9], [30, 0, 40, 58, .2], [30, 58, 40, 42, 1.2], [70, 0, 30, 46, .5], [70, 46, 30, 54, .1]]
+};
+function buildSlices(scene) {
+  const layout = SLICE_LAYOUTS[scene.dataset.slices];
+  const img = scene.querySelector('.scene-bg img');
+  if (!layout || !img) return [];
+  const wrap = document.createElement('div');
+  wrap.className = 'slices';
+  wrap.setAttribute('aria-hidden', 'true');
+  const gap = 5; // px, setengah celah antar potongan
+  const pieces = layout.map(([l, t, w, h, speed]) => {
+    const piece = document.createElement('div');
+    piece.className = 'slice';
+    piece.dataset.speed = speed;
+    piece.style.clipPath = `inset(calc(${t}% + ${gap}px) calc(${100 - l - w}% + ${gap}px) calc(${100 - t - h}% + ${gap}px) calc(${l}% + ${gap}px))`;
+    const copy = document.createElement('img');
+    copy.src = img.currentSrc || img.src;
+    copy.alt = '';
+    copy.decoding = 'async';
+    piece.append(copy);
+    wrap.append(piece);
+    return piece;
+  });
+  scene.prepend(wrap);
+  scene.classList.add('is-sliced');
+  return pieces;
+}
+
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
@@ -219,8 +253,7 @@ if (window.gsap && window.ScrollTrigger) {
     // --- Preloader lalu intro hero
     const heroIntro = () => {
       const tl = gsap.timeline();
-      tl.from('.scene-hero .scene-bg img', { scale: 1.3, duration: 1.6, ease: 'power3.out' })
-        .from('.scene-hero .cut', { opacity: 0, scale: .6, duration: .9, stagger: .07, ease: 'back.out(1.6)' }, .2)
+      tl.from('.scene-hero .cut', { opacity: 0, scale: .6, duration: .9, stagger: .07, ease: 'back.out(1.6)' })
         .from('h1 .line > span', { yPercent: 110, duration: 1, stagger: .12, ease: 'power4.out' }, .1)
         .from('.hero-in', { y: 24, opacity: 0, duration: .9, stagger: .08, ease: 'power3.out' }, .4);
       return tl;
@@ -239,14 +272,20 @@ if (window.gsap && window.ScrollTrigger) {
       heroIntro();
     }
 
-    // --- Parallax: foto latar bergerak pelan, cutout bergerak lebih cepat (beda tiap lapisan)
+    // --- Parallax: foto dipotong-potong, tiap potongan bergerak beda kecepatan.
+    //     Cutout hiasan (daun, Si Adem) ikut bergerak di lapisan atasnya.
     gsap.utils.toArray('.scene').forEach(scene => {
       const isHero = scene.classList.contains('scene-hero');
       const range = { trigger: scene, start: isHero ? 'top top' : 'top bottom', end: 'bottom top', scrub: true };
-      gsap.fromTo(scene.querySelector('.scene-bg img'), { yPercent: isHero ? 0 : -6, scale: 1.08 }, { yPercent: 6, scale: 1.08, ease: 'none', scrollTrigger: range });
+      const pieces = buildSlices(scene);
+      pieces.forEach(piece => {
+        const speed = parseFloat(piece.dataset.speed);
+        gsap.fromTo(piece, { y: isHero ? 0 : speed * 90 }, { y: -speed * 160, ease: 'none', scrollTrigger: range });
+        if (isHero) gsap.from(piece, { opacity: 0, scale: 1.06, duration: 1.2, delay: .1 + speed * .2, ease: 'power3.out' });
+      });
       scene.querySelectorAll('.cut').forEach(cut => {
         const speed = parseFloat(cut.dataset.speed) || 1;
-        gsap.fromTo(cut, { y: isHero ? 0 : speed * 120 }, { y: -speed * 180, rotation: (speed - 1) * 12, ease: 'none', scrollTrigger: range });
+        gsap.fromTo(cut, { y: isHero ? 0 : speed * 120 }, { y: -speed * 220, rotation: (speed - 1) * 14, ease: 'none', scrollTrigger: range });
       });
       if (isHero) {
         gsap.to('.scene-copy', { y: -120, opacity: 0, ease: 'none', scrollTrigger: { trigger: scene, start: 'top top', end: 'bottom 30%', scrub: true } });

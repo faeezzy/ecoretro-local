@@ -19,7 +19,6 @@
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="preconnect" href="https://images.unsplash.com">
   <script>try{if(!sessionStorage.getItem("er-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")}catch(e){}</script>
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/ScrollTrigger.min.js" defer></script>
@@ -61,14 +60,12 @@
 <main id="main">
 
 <!-- 1. HERO: foto selebar layar + lapisan cutout yang bergerak beda kecepatan (parallax) -->
-<section class="scene scene-hero" id="home">
-  <div class="scene-bg"><img src="https://images.unsplash.com/photo-1638444547500-5a63a2450065?auto=format&fit=crop&q=70&w=1400" srcset="https://images.unsplash.com/photo-1638444547500-5a63a2450065?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1638444547500-5a63a2450065?auto=format&fit=crop&q=70&w=1400 1400w, https://images.unsplash.com/photo-1638444547500-5a63a2450065?auto=format&fit=crop&q=70&w=2000 2000w, https://images.unsplash.com/photo-1638444547500-5a63a2450065?auto=format&fit=crop&q=70&w=2600 2600w" sizes="100vw" width="2000" height="1333" alt="Deretan unit AC luar ruangan menempel di dinding gedung bertingkat" fetchpriority="high" decoding="async"></div>
+<section class="scene scene-hero" id="home" data-slices="a">
+  <div class="scene-bg"><img src="assets/photos/hero.jpg" width="2000" height="1333" alt="Deretan unit AC luar ruangan menempel di dinding gedung bertingkat" fetchpriority="high" decoding="async"></div>
   <div class="scene-shade"></div>
   <div class="layers" aria-hidden="true">
     <div class="cut cut-leaf l1" data-speed="1.6" style="--r:-20deg"><svg viewBox="0 0 100 100"><path d="M8 92C2 44 38 6 96 4c0 58-34 92-88 88z" fill="#34C759"/><path d="M8 92C30 64 52 42 80 22" stroke="#137A3E" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
-    <div class="cut cut-photo circle p1" data-speed="0.9"><img src="https://images.unsplash.com/photo-1605688688509-2d0af3946fc5?auto=format&fit=crop&q=70&w=600" alt="" loading="lazy" decoding="async"></div>
     <div class="cut cut-leaf l2" data-speed="2.4" style="--r:35deg"><svg viewBox="0 0 100 100"><path d="M8 92C2 44 38 6 96 4c0 58-34 92-88 88z" fill="#7EE2A2"/><path d="M8 92C30 64 52 42 80 22" stroke="#137A3E" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
-    <div class="cut cut-photo arch p2" data-speed="1.2"><img src="https://images.unsplash.com/photo-1780445392698-646b69b12dd5?auto=format&fit=crop&q=70&w=600" alt="" loading="lazy" decoding="async"></div>
     <div class="cut cut-leaf l3" data-speed="0.6" style="--r:160deg"><svg viewBox="0 0 100 100"><path d="M8 92C2 44 38 6 96 4c0 58-34 92-88 88z" fill="#137A3E"/><path d="M8 92C30 64 52 42 80 22" stroke="#7EE2A2" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
     <div class="cut cut-adem" data-speed="1.8"><svg viewBox="0 0 220 150"><path d="M110 34c-2-16 8-28 26-30-1 17-11 28-26 30z" fill="#34C759"/><rect x="20" y="38" width="180" height="92" rx="30" fill="#fff" stroke="#1D1D1F" stroke-width="5"/><g class="eyes"><ellipse cx="82" cy="76" rx="7" ry="9" fill="#1D1D1F"/><ellipse cx="138" cy="76" rx="7" ry="9" fill="#1D1D1F"/></g><circle cx="66" cy="92" r="8" fill="#FFB3A7" opacity=".8"/><circle cx="154" cy="92" r="8" fill="#FFB3A7" opacity=".8"/><path d="M98 90q12 12 24 0" stroke="#1D1D1F" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div>
   </div>
@@ -88,7 +85,7 @@
 <!-- 2. JEDA: cutout kecil, ruang kosong, lalu kata-kata muncul -->
 <section class="pause">
   <div class="pause-stage">
-    <div class="pause-cut" aria-hidden="true"><div class="pc-photo circle"><img src="https://images.unsplash.com/photo-1780445392698-646b69b12dd5?auto=format&fit=crop&q=70&w=400" alt="" loading="lazy" decoding="async"></div></div>
+    <div class="pause-cut" aria-hidden="true"><div class="pc-photo circle"><img src="assets/photos/perbaikan.jpg" alt="" loading="lazy" decoding="async"></div></div>
     <p class="pause-text"><span class="p-line">Pemborosan listrik jarang terlihat.</span> <span class="p-line">Ia sembunyi di AC yang lelah,</span> <span class="p-line">jendela yang panas,</span> <span class="p-line">dan kebiasaan yang tak pernah diukur.</span></p>
   </div>
 </section>
@@ -104,11 +101,11 @@
 
 <!-- 4. LAYANAN: adegan foto penuh, diselingi jeda -->
 <div id="layanan">
-<section class="scene scene-svc">
-  <div class="scene-bg"><img src="https://images.unsplash.com/photo-1605688688509-2d0af3946fc5?auto=format&fit=crop&q=70&w=1400" srcset="https://images.unsplash.com/photo-1605688688509-2d0af3946fc5?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1605688688509-2d0af3946fc5?auto=format&fit=crop&q=70&w=1400 1400w, https://images.unsplash.com/photo-1605688688509-2d0af3946fc5?auto=format&fit=crop&q=70&w=2000 2000w, https://images.unsplash.com/photo-1605688688509-2d0af3946fc5?auto=format&fit=crop&q=70&w=2600 2600w" sizes="100vw" width="2000" height="1333" alt="Meteran listrik di dinding rumah" loading="lazy" decoding="async"></div>
+<section class="scene scene-svc" data-slices="b">
+  <div class="scene-bg"><img src="assets/photos/audit.jpg" width="2000" height="1333" alt="Meteran listrik di dinding rumah" loading="lazy" decoding="async"></div>
   <div class="scene-shade"></div>
   <div class="layers" aria-hidden="true">
-    <div class="cut cut-leaf l4" data-speed="1.8" style="--r:-30deg"><svg viewBox="0 0 100 100"><path d="M8 92C2 44 38 6 96 4c0 58-34 92-88 88z" fill="#7EE2A2"/><path d="M8 92C30 64 52 42 80 22" stroke="#137A3E" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div><div class="cut cut-photo circle p3" data-speed="1.1"><img src="https://images.unsplash.com/photo-1638444547500-5a63a2450065?auto=format&fit=crop&q=70&w=600" alt="" loading="lazy" decoding="async"></div><div class="cut cut-leaf l5" data-speed="0.7" style="--r:120deg"><svg viewBox="0 0 100 100"><path d="M8 92C2 44 38 6 96 4c0 58-34 92-88 88z" fill="#34C759"/><path d="M8 92C30 64 52 42 80 22" stroke="#137A3E" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div><div class="cut cut-photo pill p4" data-speed="1.6"><img src="https://images.unsplash.com/photo-1780445392698-646b69b12dd5?auto=format&fit=crop&q=70&w=600" alt="" loading="lazy" decoding="async"></div>
+    <div class="cut cut-leaf l4" data-speed="1.8" style="--r:-30deg"><svg viewBox="0 0 100 100"><path d="M8 92C2 44 38 6 96 4c0 58-34 92-88 88z" fill="#7EE2A2"/><path d="M8 92C30 64 52 42 80 22" stroke="#137A3E" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div><div class="cut cut-leaf l5" data-speed="0.7" style="--r:120deg"><svg viewBox="0 0 100 100"><path d="M8 92C2 44 38 6 96 4c0 58-34 92-88 88z" fill="#34C759"/><path d="M8 92C30 64 52 42 80 22" stroke="#137A3E" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
   </div>
   <div class="wrap scene-inner">
     <article class="scene-card">
@@ -131,11 +128,11 @@
   </div>
 </section>
 
-<section class="scene scene-svc">
-  <div class="scene-bg"><img src="https://images.unsplash.com/photo-1780445392698-646b69b12dd5?auto=format&fit=crop&q=70&w=1400" srcset="https://images.unsplash.com/photo-1780445392698-646b69b12dd5?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1780445392698-646b69b12dd5?auto=format&fit=crop&q=70&w=1400 1400w, https://images.unsplash.com/photo-1780445392698-646b69b12dd5?auto=format&fit=crop&q=70&w=2000 2000w, https://images.unsplash.com/photo-1780445392698-646b69b12dd5?auto=format&fit=crop&q=70&w=2600 2600w" sizes="100vw" width="2000" height="1333" alt="Unit AC luar ruangan berwarna putih terpasang di dinding dengan pipanya" loading="lazy" decoding="async"></div>
+<section class="scene scene-svc" data-slices="c">
+  <div class="scene-bg"><img src="assets/photos/perbaikan.jpg" width="2000" height="1333" alt="Unit AC luar ruangan berwarna putih terpasang di dinding dengan pipanya" loading="lazy" decoding="async"></div>
   <div class="scene-shade"></div>
   <div class="layers" aria-hidden="true">
-    <div class="cut cut-leaf l6" data-speed="2" style="--r:10deg"><svg viewBox="0 0 100 100"><path d="M8 92C2 44 38 6 96 4c0 58-34 92-88 88z" fill="#34C759"/><path d="M8 92C30 64 52 42 80 22" stroke="#137A3E" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div><div class="cut cut-photo arch p5" data-speed="1.3"><img src="https://images.unsplash.com/photo-1605688688509-2d0af3946fc5?auto=format&fit=crop&q=70&w=600" alt="" loading="lazy" decoding="async"></div><div class="cut cut-leaf l7" data-speed="0.8" style="--r:200deg"><svg viewBox="0 0 100 100"><path d="M8 92C2 44 38 6 96 4c0 58-34 92-88 88z" fill="#137A3E"/><path d="M8 92C30 64 52 42 80 22" stroke="#7EE2A2" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div><div class="cut cut-photo circle p6" data-speed="0.6"><img src="https://images.unsplash.com/photo-1767854507236-d7a8056ef72d?auto=format&fit=crop&q=70&w=600" alt="" loading="lazy" decoding="async"></div>
+    <div class="cut cut-leaf l6" data-speed="2" style="--r:10deg"><svg viewBox="0 0 100 100"><path d="M8 92C2 44 38 6 96 4c0 58-34 92-88 88z" fill="#34C759"/><path d="M8 92C30 64 52 42 80 22" stroke="#137A3E" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div><div class="cut cut-leaf l7" data-speed="0.8" style="--r:200deg"><svg viewBox="0 0 100 100"><path d="M8 92C2 44 38 6 96 4c0 58-34 92-88 88z" fill="#137A3E"/><path d="M8 92C30 64 52 42 80 22" stroke="#7EE2A2" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
   </div>
   <div class="wrap scene-inner">
     <article class="scene-card">
@@ -231,7 +228,7 @@
 <!-- 6. UNTUK SIAPA: foto besar yang melebar mengikuti scroll -->
 <section class="wide" id="untuk-siapa">
   <figure class="wide-media">
-    <div class="media-clip"><img src="https://images.unsplash.com/photo-1767854507236-d7a8056ef72d?auto=format&fit=crop&q=70&w=1400" srcset="https://images.unsplash.com/photo-1767854507236-d7a8056ef72d?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1767854507236-d7a8056ef72d?auto=format&fit=crop&q=70&w=1400 1400w, https://images.unsplash.com/photo-1767854507236-d7a8056ef72d?auto=format&fit=crop&q=70&w=2000 2000w" sizes="100vw" width="2000" height="1125" alt="Gedung hunian padat dengan banyak jendela dan unit AC" loading="lazy" decoding="async">
+    <div class="media-clip"><img src="assets/photos/siapa.jpg" width="2000" height="1125" alt="Gedung hunian padat dengan banyak jendela dan unit AC" loading="lazy" decoding="async">
       <div class="wide-copy">
         <h2>Anda menanggung listriknya.<br>Anda berhak tahu ke mana perginya.</h2>
         <p class="sub">Fokus awal kami: kos ber-AC dengan listrik termasuk dalam biaya sewa. Setiap kWh yang dihemat langsung jadi keuntungan pemilik.</p>

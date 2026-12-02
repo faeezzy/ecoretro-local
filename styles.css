@@ -361,3 +361,13 @@ details p{padding:0 48px 24px 0;color:var(--muted)}
   .scene-hero .stamp{display:none}
   .scene-svc .scene-inner{padding:220px 0 56px}
 }
+
+/* Foto dipotong jadi beberapa bagian (dibuat oleh app.js). Tiap potongan = salinan
+   foto penuh yang dipotong (clip-path), jadi semua potongan menyatu jadi satu foto
+   lalu bergeser dengan kecepatan berbeda saat di-scroll. */
+.slices{position:absolute;inset:-6% 0;z-index:-2;background:#0E0E10}
+.slice{position:absolute;inset:0;will-change:transform}
+.slice img{width:100%;height:100%;object-fit:cover}
+.slice::after{content:'';position:absolute;inset:0;background:#00000057}
+.scene.is-sliced .scene-bg{visibility:hidden}
+.scene.is-sliced .scene-shade{background:linear-gradient(180deg,#00000038 0%,#00000038 55%,#00000080 100%)}
