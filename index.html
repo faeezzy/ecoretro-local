@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#E3E8DC">
+  <meta name="theme-color" content="#FFFFFF">
   <title>EcoRetro — Hemat listrik kos ber-AC di Bandung</title>
   <meta name="description" content="EcoRetro memeriksa pemakaian listrik kos ber-AC, menyusun perbaikan sesuai anggaran, dan memantau hasilnya lewat dashboard web. Mulai di Bandung.">
   <!-- Preview tautan (WhatsApp, Telegram, dll). Ganti domain bila memakai domain sendiri. -->
@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="EcoRetro: bangunan lama, energi baru.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/ScrollTrigger.min.js" defer></script>
@@ -26,230 +26,184 @@
 <body>
 <a class="skip" href="#main">Lewati navigasi</a>
 
-<!-- Ikon dipakai ulang lewat <use>. Ikon di dalam tombol/tautan = bisa dipencet; ikon .ico-deco = hiasan saja. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <header class="topbar">
   <nav class="nav wrap" aria-label="Navigasi utama">
-    <a class="logo" href="#home" aria-label="EcoRetro, ke atas"><img src="assets/icon.svg" alt="" width="30" height="33"><span>EcoRetro</span></a>
+    <a class="logo" href="#home" aria-label="EcoRetro, ke atas"><img src="assets/icon.svg" alt="" width="22" height="24"><span>EcoRetro</span></a>
     <div class="links" id="navlinks">
       <a href="#layanan">Layanan</a>
-      <a href="#monitoring">Monitoring</a>
       <a href="#cara-kerja">Cara kerja</a>
       <a href="#untuk-siapa">Untuk siapa</a>
       <a href="#faq">FAQ</a>
-      <a class="btn btn-accent links-cta" href="#konsultasi">Jadwalkan konsultasi</a>
+      <a class="btn btn-primary links-cta" href="#konsultasi">Jadwalkan konsultasi</a>
     </div>
-    <a class="btn btn-accent nav-cta" href="#konsultasi">Konsultasi <svg class="btn-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <button class="icon-btn menu" aria-expanded="false" aria-controls="navlinks" aria-label="Buka menu"><svg><use href="#i-menu"/></svg></button>
+    <a class="btn btn-primary btn-sm nav-cta" href="#konsultasi">Konsultasi</a>
+    <button class="menu" aria-expanded="false" aria-controls="navlinks" aria-label="Buka menu"><svg><use href="#i-menu"/></svg></button>
   </nav>
 </header>
 
 <main id="main">
-<!-- HERO -->
+
+<!-- 1. HERO: satu pesan + produk -->
 <section class="hero" id="home">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="kicker hero-in"><svg class="ico-deco"><use href="#i-pin"/></svg>Kos ber-AC · Bandung</p>
-      <h1 class="hero-in"><span class="line">Bangunan lama,</span> <span class="line h-accent">energi baru.</span></h1>
-      <p class="lead hero-in">Kami memeriksa pemakaian listrik kos Anda, menyusun perbaikan sesuai anggaran, lalu memantau hasilnya. Dibuat untuk pemilik kos ber-AC yang menanggung listrik penghuni.</p>
-      <div class="actions hero-in">
-        <a class="btn btn-accent btn-lg" href="#konsultasi">Jadwalkan konsultasi <svg class="btn-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-quiet btn-lg" href="#cara-kerja">Lihat cara kerja</a>
-      </div>
-      <p class="hero-note hero-in">Konsultasi awal tanpa biaya dan tanpa kewajiban.</p>
+  <div class="wrap hero-inner">
+    <p class="eyebrow hero-in">Untuk pemilik kos ber-AC di Bandung</p>
+    <h1 class="hero-in">Bangunan lama.<br><span class="accent">Energi baru.</span></h1>
+    <p class="lead hero-in">Kami temukan ke mana listrik kos Anda terbuang, lalu bantu memperbaikinya sesuai anggaran.</p>
+    <div class="actions hero-in">
+      <a class="btn btn-primary btn-lg" href="#konsultasi">Jadwalkan konsultasi</a>
+      <a class="link-more" href="#cara-kerja">Lihat cara kerja <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
+  </div>
 
-    <figure class="hero-card hero-in">
-      <div class="scene" role="img" aria-label="Ilustrasi kos dua lantai dengan unit AC, matahari, pepohonan, dan perbukitan Bandung">
-        <svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#CFD9C3"/><stop offset="1" stop-color="#EEF1E9"/></linearGradient></defs>
-          <rect width="600" height="560" fill="url(#sky)"/>
-          <circle cx="470" cy="120" r="88" fill="#F6E6C8" opacity=".45"/>
-          <circle class="sun" cx="470" cy="120" r="56" fill="#F2D29B"/>
-          <path d="M0 330C90 260 170 280 250 230s170-40 240 10 110 40 110 40v280H0z" fill="#B7C4AA"/>
-          <path d="M0 380c120-60 210-40 320-70s200 0 280 30v220H0z" fill="#93A385"/>
-          <!-- kos -->
-          <rect x="160" y="250" width="280" height="230" rx="6" fill="#FAF8F3"/>
-          <path d="M140 255 300 175l160 80z" fill="#2C3628"/>
-          <rect x="160" y="362" width="280" height="8" fill="#E2E0D6"/>
-          <g fill="#D6E0CB" stroke="#2C3628" stroke-width="3">
-            <rect x="186" y="285" width="54" height="58" rx="4"/><rect x="273" y="285" width="54" height="58" rx="4"/><rect x="360" y="285" width="54" height="58" rx="4"/>
-            <rect x="186" y="392" width="54" height="58" rx="4"/><rect x="360" y="392" width="54" height="58" rx="4"/>
-          </g>
-          <rect x="278" y="392" width="44" height="88" rx="4" fill="#5C6B52"/>
-          <g fill="#EDEAE2" stroke="#7C8475" stroke-width="2"><rect x="190" y="263" width="46" height="15" rx="3"/><rect x="364" y="263" width="46" height="15" rx="3"/><rect x="190" y="371" width="46" height="15" rx="3"/></g>
-          <g class="airflow" stroke="#A44A24" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M414 266c14 0 14 8 28 8M414 276c14 0 14 8 28 8"/></g>
-          <!-- tanah & pohon -->
-          <path d="M0 478c140-24 300-18 600 8v74H0z" fill="#5C6B52"/>
-          <g><rect x="86" y="408" width="8" height="70" rx="3" fill="#4A3F33"/><circle cx="90" cy="392" r="36" fill="#46523E"/><circle cx="70" cy="410" r="22" fill="#56644C"/><circle cx="110" cy="404" r="24" fill="#3F4B38"/></g>
-          <g><rect x="512" y="418" width="8" height="64" rx="3" fill="#4A3F33"/><circle cx="516" cy="404" r="30" fill="#46523E"/><circle cx="536" cy="418" r="18" fill="#56644C"/></g>
-        </svg>
+  <div class="wrap">
+    <div class="product hero-in" id="monitoring-preview">
+      <div class="dashboard">
+        <div class="dash-top">
+          <div><span class="dash-title">Pemakaian listrik</span><span class="dash-sub" id="chart-caption" aria-live="polite">kWh per hari · 7 hari terakhir</span></div>
+          <div class="seg" role="group" aria-label="Pilih periode grafik">
+            <button class="seg-btn active" data-period="week" aria-pressed="true">Mingguan</button>
+            <button class="seg-btn" data-period="month" aria-pressed="false">Bulanan</button>
+          </div>
+        </div>
+        <figure class="chart-wrap"><svg class="chart" id="chart" viewBox="0 0 460 200" role="img" aria-labelledby="chart-title"><title id="chart-title">Contoh grafik pemakaian listrik harian dalam kWh, bukan data aktual.</title></svg></figure>
+        <div class="stats">
+          <div class="stat"><span>Rata-rata per hari</span><b><span id="stat-avg">44</span> <small>kWh</small></b></div>
+          <div class="stat"><span>Tertinggi</span><b><span id="stat-max">52</span> <small>kWh</small></b><em id="stat-max-day">Sabtu</em></div>
+          <div class="stat"><span>Jam puncak</span><b>19–23</b><em>AC paling sibuk</em></div>
+        </div>
       </div>
-      <figcaption class="hero-card-foot">
-        <div><strong>Kos ber-AC, listrik all-in</strong><span>Fokus awal kami di Bandung</span></div>
-        <span class="tag">Ilustrasi</span>
-      </figcaption>
-    </figure>
+      <p class="caption">Tampilan dashboard EcoRetro. Grafik memakai contoh data.</p>
+    </div>
   </div>
 </section>
 
-<!-- STATEMENT -->
-<section class="statement" id="masalah" aria-labelledby="statement-title">
+<!-- 2. SATU PESAN -->
+<section class="statement">
   <div class="wrap">
-    <h2 class="visually-hidden" id="statement-title">Masalahnya</h2>
-    <p class="statement-text">Pemborosan listrik jarang terlihat. Ia sembunyi di AC yang lelah, jendela yang panas, dan kebiasaan yang tak pernah diukur. <strong>EcoRetro membuatnya terlihat.</strong></p>
+    <p class="big-statement reveal">Pemborosan listrik jarang terlihat.<br><span class="muted">Ia sembunyi di AC yang lelah, jendela yang panas, dan kebiasaan yang tak pernah diukur.</span></p>
   </div>
 </section>
 
-<!-- LAYANAN -->
-<section class="solutions" id="layanan">
+<!-- 3. ANGKA BESAR (semuanya janji layanan, bukan klaim hasil) -->
+<section class="numbers" aria-label="EcoRetro dalam angka">
+  <div class="wrap numbers-grid">
+    <div class="number reveal"><b>Rp0</b><span>untuk konsultasi awal</span></div>
+    <div class="number reveal"><b>3</b><span>langkah: audit, perbaikan, pantau</span></div>
+    <div class="number reveal"><b>1</b><span>laporan tertulis untuk properti Anda</span></div>
+  </div>
+</section>
+
+<!-- 4. LAYANAN (bento) -->
+<section class="section gray" id="layanan">
   <div class="wrap">
-    <div class="section-head">
-      <div><p class="kicker">Layanan</p><h2>Dari audit sampai pemantauan, satu pihak yang bertanggung jawab.</h2></div>
-      <p>Anda tidak perlu mengoordinasikan teknisi, kontraktor, dan aplikasi terpisah. Kami menghubungkan ketiganya dalam satu alur.</p>
+    <div class="head reveal">
+      <h2>Satu layanan.<br>Dari audit sampai hasil.</h2>
+      <p>Anda tidak perlu mengatur teknisi, kontraktor, dan aplikasi terpisah.</p>
     </div>
-    <div class="services">
-      <article class="service service-main">
-        <span class="service-step">Langkah pertama</span>
+    <div class="bento">
+      <article class="tile tile-big">
+        <p class="tile-step">Langkah 1</p>
         <h3>Audit energi</h3>
-        <p>Kami datang ke properti Anda dan memeriksa sumber pemakaian listrik terbesar, lalu menghitung mana yang paling layak diperbaiki lebih dulu.</p>
+        <p>Kami datang dan memeriksa sumber pemakaian listrik terbesar di kos Anda.</p>
         <ul class="checklist">
           <li><svg class="ico-deco"><use href="#i-check"/></svg>Kondisi, umur, dan kapasitas AC tiap kamar</li>
-          <li><svg class="ico-deco"><use href="#i-check"/></svg>Tagihan dan pola pemakaian beberapa bulan terakhir</li>
+          <li><svg class="ico-deco"><use href="#i-check"/></svg>Tagihan dan pola pemakaian</li>
           <li><svg class="ico-deco"><use href="#i-check"/></svg>Panas dari jendela, atap, dan dinding</li>
-          <li><svg class="ico-deco"><use href="#i-check"/></svg>Kebiasaan pemakaian dan jam sibuk penghuni</li>
+          <li><svg class="ico-deco"><use href="#i-check"/></svg>Kebiasaan dan jam sibuk penghuni</li>
         </ul>
       </article>
-      <article class="service">
-        <span class="service-step">Langkah kedua</span>
+      <article class="tile">
+        <p class="tile-step">Langkah 2</p>
         <h3>Perbaikan bertahap</h3>
-        <p>Pilih tindakan sesuai kondisi dan anggaran: servis atau penggantian AC, peneduhan, atau penyesuaian operasional. Tidak harus sekaligus.</p>
+        <p>Servis atau ganti AC, peneduhan, atau penyesuaian operasional. Sesuai anggaran, tidak harus sekaligus.</p>
       </article>
-      <article class="service">
-        <span class="service-step">Langkah ketiga</span>
+      <article class="tile tile-dark">
+        <p class="tile-step">Langkah 3</p>
         <h3>Monitoring hasil</h3>
-        <p>Pantau konsumsi lewat dashboard web dan lihat dampak tiap perubahan, dengan memperhitungkan okupansi dan cuaca.</p>
+        <p>Pantau kWh harian lewat dashboard web dan lihat dampak setiap perubahan.</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- MONITORING -->
-<section class="monitor band" id="monitoring">
-  <div class="wrap monitor-grid">
-    <div class="monitor-copy">
-      <p class="kicker">Monitoring</p>
-      <h2>Lebih dari sekadar tagihan akhir bulan.</h2>
-      <p>Dashboard menunjukkan kapan listrik paling banyak terpakai, apa yang berubah setelah perbaikan, dan langkah apa yang sebaiknya diambil berikutnya.</p>
-      <ul class="ticks">
-        <li><svg class="ico-deco"><use href="#i-check"/></svg>Pemakaian harian dalam kWh</li>
-        <li><svg class="ico-deco"><use href="#i-check"/></svg>Catatan setiap perbaikan yang dilakukan</li>
-        <li><svg class="ico-deco"><use href="#i-check"/></svg>Rekomendasi tindak lanjut</li>
-      </ul>
+<!-- 5. CARA KERJA + maskot -->
+<section class="section" id="cara-kerja">
+  <div class="wrap how">
+    <div class="mascot-wrap">
+      <div class="bubble" aria-hidden="true">Halo! Saya Si Adem.<br>Saya bantu cari listrik yang bocor.</div>
+      <svg class="mascot" viewBox="0 0 220 200" role="img" aria-label="Si Adem, maskot EcoRetro berbentuk unit AC yang tersenyum">
+        <!-- daun -->
+        <path class="leaf" d="M110 34c-2-16 8-28 26-30-1 17-11 28-26 30z" fill="#34C759"/>
+        <path d="M110 34c4-8 10-14 18-20" stroke="#137A3E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- badan AC -->
+        <rect x="20" y="38" width="180" height="92" rx="30" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4"/>
+        <rect x="44" y="106" width="132" height="8" rx="4" fill="#E8E8ED"/>
+        <!-- wajah -->
+        <g class="eyes"><ellipse cx="82" cy="76" rx="7" ry="9" fill="#1D1D1F"/><ellipse cx="138" cy="76" rx="7" ry="9" fill="#1D1D1F"/></g>
+        <circle cx="66" cy="92" r="8" fill="#FFB3A7" opacity=".8"/><circle cx="154" cy="92" r="8" fill="#FFB3A7" opacity=".8"/>
+        <path d="M98 90q12 12 24 0" stroke="#1D1D1F" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- angin sejuk -->
+        <g class="breeze" stroke="#5AC8FA" stroke-width="4" stroke-linecap="round" fill="none">
+          <path d="M60 146q10 10 0 22"/><path d="M110 146q10 12 0 28"/><path d="M160 146q10 10 0 22"/>
+        </g>
+      </svg>
     </div>
-    <div class="dashboard glass">
-      <div class="dash-top">
-        <div><span class="dash-title">Pemakaian listrik</span><span class="dash-sub" id="chart-caption" aria-live="polite">kWh per hari · 7 hari terakhir</span></div>
-        <span class="tag">Contoh data</span>
-      </div>
-      <div class="seg" role="group" aria-label="Pilih periode grafik">
-        <button class="seg-btn active" data-period="week" aria-pressed="true">Mingguan</button>
-        <button class="seg-btn" data-period="month" aria-pressed="false">Bulanan</button>
-      </div>
-      <figure class="chart-wrap">
-        <svg class="chart" id="chart" viewBox="0 0 460 200" role="img" aria-labelledby="chart-title"><title id="chart-title">Contoh grafik pemakaian listrik harian dalam kWh, bukan data aktual.</title></svg>
-      </figure>
-      <div class="stats">
-        <div class="stat"><span>Rata-rata per hari</span><b><span id="stat-avg">44</span> <small>kWh</small></b></div>
-        <div class="stat"><span>Tertinggi</span><b><span id="stat-max">52</span> <small>kWh</small></b><em id="stat-max-day">Sabtu</em></div>
-        <div class="stat"><span>Jam puncak</span><b>19–23</b><em>AC paling sibuk</em></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CARA KERJA -->
-<section class="process" id="cara-kerja">
-  <div class="wrap">
-    <div class="section-head"><div><p class="kicker">Cara kerja</p><h2>Dari pemeriksaan awal ke perbaikan yang terarah.</h2></div></div>
-    <ol class="steps">
-      <li class="step"><span class="step-dot" aria-hidden="true">1</span><div><h3>Ceritakan kondisi properti Anda</h3><p>Jumlah kamar ber-AC, cara pembayaran listrik, kondisi perangkat, dan anggaran yang tersedia.</p></div></li>
-      <li class="step"><span class="step-dot" aria-hidden="true">2</span><div><h3>Terima prioritas perbaikan</h3><p>Hasil audit menjadi dasar rekomendasi, estimasi biaya, dan perkiraan manfaat tiap pilihan.</p></div></li>
-      <li class="step"><span class="step-dot" aria-hidden="true">3</span><div><h3>Jalankan dan evaluasi</h3><p>Pekerjaan yang disepakati dikerjakan, perubahannya dipantau, lalu kita tentukan langkah berikutnya.</p></div></li>
-    </ol>
-
-    <div class="report">
-      <div class="report-copy">
-        <p class="kicker">Yang Anda pegang setelah audit</p>
-        <h3>Laporan tertulis, bukan sekadar saran lisan.</h3>
-        <p>Laporan bisa Anda pakai untuk memutuskan sendiri, membandingkan penawaran, atau menyusun anggaran tahun depan.</p>
-      </div>
-      <ul class="report-list">
-        <li><svg class="ico-deco"><use href="#i-doc"/></svg><div><b>Daftar AC per kamar</b><span>Umur, kapasitas, kondisi, dan foto</span></div></li>
-        <li><svg class="ico-deco"><use href="#i-doc"/></svg><div><b>Rincian pemakaian listrik</b><span>Dari tagihan dan pengukuran di lokasi</span></div></li>
-        <li><svg class="ico-deco"><use href="#i-doc"/></svg><div><b>Pilihan perbaikan</b><span>Perkiraan biaya dan manfaat tiap opsi</span></div></li>
-      </ul>
+    <div class="how-copy">
+      <h2 class="reveal">Tiga langkah.<br>Tanpa ribet.</h2>
+      <ol class="steps">
+        <li class="reveal"><span class="step-num" aria-hidden="true">1</span><div><h3>Ceritakan kondisi kos Anda</h3><p>Jumlah kamar ber-AC, cara bayar listrik, dan anggaran yang tersedia.</p></div></li>
+        <li class="reveal"><span class="step-num" aria-hidden="true">2</span><div><h3>Terima laporan dan prioritas</h3><p>Daftar AC per kamar, rincian pemakaian, dan pilihan perbaikan beserta perkiraan biayanya.</p></div></li>
+        <li class="reveal"><span class="step-num" aria-hidden="true">3</span><div><h3>Perbaiki dan pantau</h3><p>Kerjakan yang disepakati, lalu lihat hasilnya di dashboard.</p></div></li>
+      </ol>
     </div>
   </div>
 </section>
 
-<!-- UNTUK SIAPA -->
-<section class="fit-section" id="untuk-siapa">
-  <div class="wrap">
-    <div class="fit">
-      <div class="fit-copy">
-        <p class="kicker">Untuk siapa</p>
-        <h2>Anda menanggung listriknya. Anda berhak tahu ke mana perginya.</h2>
-        <p>Fokus awal EcoRetro adalah kos ber-AC dengan listrik termasuk dalam biaya sewa. Setiap kWh yang dihemat langsung menjadi keuntungan pemilik.</p>
-      </div>
-      <ul class="fit-list">
-        <li><b>Kamar ber-AC</b><span>AC jadi penyumbang tagihan terbesar</span></li>
-        <li><b>Listrik all-in</b><span>Biaya listrik ditanggung pemilik</span></li>
-        <li><b>Bandung dan sekitarnya</b><span>Wilayah layanan tahap awal</span></li>
-      </ul>
-    </div>
+<!-- 6. UNTUK SIAPA -->
+<section class="section gray" id="untuk-siapa">
+  <div class="wrap center">
+    <h2 class="reveal">Anda menanggung listriknya.<br><span class="accent">Anda berhak tahu ke mana perginya.</span></h2>
+    <p class="sub reveal">Fokus awal kami: kos ber-AC dengan listrik termasuk dalam biaya sewa. Setiap kWh yang dihemat langsung jadi keuntungan pemilik.</p>
+    <ul class="fit-chips reveal">
+      <li>Kamar ber-AC</li><li>Listrik all-in</li><li>Bandung dan sekitarnya</li>
+    </ul>
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="faq" id="faq">
-  <div class="wrap faq-grid">
-    <div><p class="kicker">FAQ</p><h2>Sebelum mulai berbenah.</h2></div>
+<!-- 7. FAQ -->
+<section class="section" id="faq">
+  <div class="wrap faq-wrap">
+    <h2 class="reveal">Pertanyaan umum.</h2>
     <div class="faq-list">
-      <details open><summary>Apakah harus renovasi besar?<span class="icon-btn icon-sm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p>Tidak selalu. Lingkup pekerjaan mengikuti hasil pemeriksaan. Langkah awal bisa berupa perawatan perangkat atau perubahan operasional, sebelum mempertimbangkan pekerjaan yang lebih besar.</p></details>
-      <details><summary>Berapa besar penghematannya?<span class="icon-btn icon-sm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p>Belum bisa dipastikan sebelum pemeriksaan. Potensi penghematan bergantung pada kondisi awal, tindakan yang dipilih, pola pemakaian, serta cuaca dan okupansi.</p></details>
-      <details><summary>Bagaimana model pembayarannya?<span class="icon-btn icon-sm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p>Layanan terdiri dari biaya audit, paket perangkat dan pemasangan sesuai kebutuhan, serta langganan monitoring. Harga dan lingkup pekerjaan ditentukan lewat penawaran tertulis.</p></details>
-      <details><summary>Apakah ini hanya aplikasi?<span class="icon-btn icon-sm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p>Bukan. EcoRetro adalah layanan pemeriksaan dan perbaikan properti. Dashboard web adalah alat pemantauannya, sementara pekerjaan lapangan dan evaluasi tetap jadi bagian utama.</p></details>
+      <details><summary>Apakah harus renovasi besar?<span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p>Tidak selalu. Lingkup pekerjaan mengikuti hasil pemeriksaan. Langkah awal bisa berupa perawatan perangkat atau perubahan operasional, sebelum mempertimbangkan pekerjaan yang lebih besar.</p></details>
+      <details><summary>Berapa besar penghematannya?<span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p>Belum bisa dipastikan sebelum pemeriksaan. Potensi penghematan bergantung pada kondisi awal, tindakan yang dipilih, pola pemakaian, serta cuaca dan okupansi.</p></details>
+      <details><summary>Bagaimana model pembayarannya?<span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p>Layanan terdiri dari biaya audit, paket perangkat dan pemasangan sesuai kebutuhan, serta langganan monitoring. Harga dan lingkup pekerjaan ditentukan lewat penawaran tertulis.</p></details>
+      <details><summary>Apakah ini hanya aplikasi?<span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p>Bukan. EcoRetro adalah layanan pemeriksaan dan perbaikan properti. Dashboard web adalah alat pemantauannya, sementara pekerjaan lapangan tetap jadi bagian utama.</p></details>
     </div>
   </div>
 </section>
 
-<!-- KONSULTASI -->
-<section class="contact" id="konsultasi">
-  <div class="wrap contact-grid">
-    <div class="contact-copy">
-      <p class="kicker kicker-light">Konsultasi</p>
-      <h2>Ceritakan kondisi kos Anda.</h2>
-      <p>Isi data singkat di samping. Tim kami akan menghubungi Anda untuk menjadwalkan konsultasi awal tanpa biaya.</p>
-      <ul class="contact-points">
-        <li><svg class="ico-deco"><use href="#i-check"/></svg>Konsultasi awal tanpa biaya</li>
-        <li><svg class="ico-deco"><use href="#i-check"/></svg>Tanpa kewajiban melanjutkan</li>
-        <li><svg class="ico-deco"><use href="#i-check"/></svg>Area Bandung dan sekitarnya</li>
-      </ul>
+<!-- 8. KONSULTASI -->
+<section class="section gray" id="konsultasi">
+  <div class="wrap contact">
+    <div class="center">
+      <h2 class="reveal">Mulai dari satu percakapan.</h2>
+      <p class="sub reveal">Isi data singkat ini. Kami hubungi Anda untuk konsultasi awal, tanpa biaya dan tanpa kewajiban.</p>
     </div>
     <!-- Formulir siap disambungkan: isi data-whatsapp (nomor format 62...) atau data-endpoint (URL form/API), pengiriman aktif otomatis. -->
     <form class="contact-form" id="consult-form" data-endpoint="" data-whatsapp="" novalidate>
-      <div class="field"><label for="f-name">Nama</label><input id="f-name" name="nama" autocomplete="name" required></div>
-      <div class="field"><label for="f-phone">Nomor WhatsApp</label><input id="f-phone" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx" required></div>
+      <div class="field-row">
+        <div class="field"><label for="f-name">Nama</label><input id="f-name" name="nama" autocomplete="name" required></div>
+        <div class="field"><label for="f-phone">Nomor WhatsApp</label><input id="f-phone" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx" required></div>
+      </div>
       <div class="field-row">
         <div class="field"><label for="f-rooms">Jumlah kamar ber-AC</label><input id="f-rooms" name="kamar_ac" type="number" min="1" inputmode="numeric" placeholder="mis. 12"></div>
         <div class="field"><label for="f-area">Lokasi kos</label><input id="f-area" name="lokasi" placeholder="mis. Dago, Bandung"></div>
@@ -262,7 +216,7 @@
           <option>Belum yakin, ingin konsultasi dulu</option>
         </select>
       </div>
-      <button class="btn btn-accent btn-lg" type="submit">Kirim permintaan konsultasi <svg class="btn-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="btn btn-primary btn-lg" type="submit">Kirim permintaan konsultasi</button>
       <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -271,8 +225,8 @@
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <a class="logo" href="#home"><img src="assets/icon.svg" alt="" width="24" height="26"><span>EcoRetro</span></a>
-    <p>Prototipe konsep. Grafik monitoring memakai contoh data.</p>
+    <a class="logo" href="#home"><img src="assets/icon.svg" alt="" width="20" height="22"><span>EcoRetro</span></a>
+    <p>Prototipe konsep. Grafik memakai contoh data.</p>
   </div>
 </footer>
 </body>

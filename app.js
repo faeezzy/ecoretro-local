@@ -21,7 +21,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); menu.focus(); }
 });
 document.addEventListener('click', e => { if (!e.target.closest('.nav')) setMenu(false); });
-window.matchMedia('(min-width:861px)').addEventListener('change', () => setMenu(false));
+window.matchMedia('(min-width:821px)').addEventListener('change', () => setMenu(false));
 
 // Tandai menu sesuai bagian yang sedang dilihat (pemetaan 1:1 dengan id section)
 const navLinks = [...links.querySelectorAll('a:not(.btn)')];
@@ -171,13 +171,19 @@ form.querySelectorAll('[required]').forEach(input =>
   input.addEventListener('input', () => input.removeAttribute('aria-invalid')));
 
 /* =========================================================
-   4. Animasi secukupnya (GSAP lokal): intro hero, garis grafik, angka statistik.
-   Tidak ada parallax dan tidak ada reveal per elemen.
+   4. Animasi secukupnya (GSAP lokal): intro hero, judul muncul halus, garis grafik.
+   Tidak ada parallax. Maskot bergerak lewat CSS.
    ========================================================= */
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    gsap.from('.hero-in', { y: 18, opacity: 0, duration: .9, stagger: .07, ease: 'power3.out' });
+    gsap.from('.hero-in', { y: 24, opacity: 0, duration: 1, stagger: .08, ease: 'power3.out' });
+
+    // Muncul halus satu kali saat masuk layar (hanya judul besar & angka)
+    gsap.utils.toArray('.reveal').forEach(node => gsap.from(node, {
+      y: 28, opacity: 0, duration: .9, ease: 'power3.out',
+      scrollTrigger: { trigger: node, start: 'top 88%', once: true }
+    }));
 
     ScrollTrigger.create({
       trigger: '.dashboard', start: 'top 75%', once: true,
