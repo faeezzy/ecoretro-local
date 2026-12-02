@@ -1,14 +1,14 @@
 'use strict';
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
 
 /* =========================================================
-   1. Menu (satu navigasi: tautan biasa di desktop, menu tarik-turun di mobile)
+   1. Menu (tautan ke halaman lain; menu tarik-turun di HP)
    ========================================================= */
 const menu = document.querySelector('.menu');
 const links = document.getElementById('navlinks');
 const menuIcon = menu.querySelector('use');
-
 function setMenu(open) {
   links.classList.toggle('open', open);
   menu.setAttribute('aria-expanded', String(open));
@@ -23,19 +23,16 @@ document.addEventListener('keydown', e => {
 document.addEventListener('click', e => { if (!e.target.closest('.nav')) setMenu(false); });
 window.matchMedia('(min-width:821px)').addEventListener('change', () => setMenu(false));
 
-// Tandai menu sesuai bagian yang sedang dilihat (pemetaan 1:1 dengan id section)
-const navLinks = [...links.querySelectorAll('a:not(.btn)')];
-const spy = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    navLinks.forEach(a => {
-      const on = a.getAttribute('href') === '#' + entry.target.id;
-      a.classList.toggle('active', on);
-      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-    });
-  });
-}, { rootMargin: '-45% 0px -50% 0px' });
-document.querySelectorAll('main section[id], #layanan').forEach(s => spy.observe(s));
+// Header sembunyi saat scroll ke bawah, muncul saat scroll ke atas
+const topbar = document.querySelector('.topbar');
+let lastY = window.scrollY;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const down = y > lastY + 4, up = y < lastY - 4;
+  if (down && y > 140 && !links.classList.contains('open')) topbar.classList.add('is-hidden');
+  else if (up || y <= 140) topbar.classList.remove('is-hidden');
+  if (down || up) lastY = y;
+}, { passive: true });
 
 /* =========================================================
    2. Grafik pemakaian (contoh data, kWh) dengan sumbu dan satuan
@@ -51,6 +48,7 @@ const datasets = {
     values: [46, 44, 41, 43] }
 };
 const chart = document.getElementById('chart');
+if (chart) {
 const NS = 'http://www.w3.org/2000/svg';
 const box = { left: 40, right: 450, top: 22, bottom: 168, max: 60 };
 let currentKey = 'week';
@@ -118,6 +116,7 @@ document.querySelectorAll('[data-period]').forEach(button => {
     renderChart(button.dataset.period, true);
   });
 });
+}
 
 /* =========================================================
    3. Formulir konsultasi
@@ -126,6 +125,7 @@ document.querySelectorAll('[data-period]').forEach(button => {
    - data-endpoint="https://..." → mengirim data (POST JSON) ke layanan formulir
    ========================================================= */
 const form = document.getElementById('consult-form');
+if (form) {
 const status = document.getElementById('form-status');
 
 function setStatus(text, kind) {
@@ -169,73 +169,44 @@ form.addEventListener('submit', async e => {
 });
 form.querySelectorAll('[required]').forEach(input =>
   input.addEventListener('input', () => input.removeAttribute('aria-invalid')));
+}
 
 /* =========================================================
-   4. Header: sembunyi saat scroll ke bawah, muncul saat scroll ke atas
-   ========================================================= */
-const topbar = document.querySelector('.topbar');
-let lastY = window.scrollY;
-window.addEventListener('scroll', () => {
-  const y = window.scrollY;
-  const goingDown = y > lastY + 4, goingUp = y < lastY - 4;
-  if (goingDown && y > 140 && !links.classList.contains('open')) topbar.classList.add('is-hidden');
-  else if (goingUp || y <= 140) topbar.classList.remove('is-hidden');
-  if (goingDown || goingUp) lastY = y;
-}, { passive: true });
-
-/* =========================================================
-   5. Si Adem: pose ikut langkah yang sedang dibaca
+   4. Si Adem (halaman Cara kerja): pose ikut langkah
    ========================================================= */
 const mascotWrap = document.querySelector('.mascot-wrap');
-const bubble = mascotWrap.querySelector('.bubble');
 const howSteps = [...document.querySelectorAll('.steps .step')];
-const bubbles = ['Halo! Saya Si Adem.<br>Ceritakan kos Anda.', 'Semua AC per kamar<br>saya catat.', 'Sip! Hasilnya kelihatan<br>di dashboard.'];
-let currentPose = 0;
+let currentPose = -1;
 function setPose(i) {
-  if (i === currentPose) return;
+  if (!mascotWrap || i === currentPose) return;
   currentPose = i;
   mascotWrap.dataset.pose = String(i + 1);
   howSteps.forEach((li, n) => li.classList.toggle('is-active', n === i));
-  bubble.innerHTML = bubbles[i];
+  mascotWrap.querySelector('.bubble').innerHTML = ['Halo! Saya Si Adem.<br>Ceritakan kos Anda.', 'Semua AC per kamar<br>saya catat.', 'Sip! Hasilnya kelihatan<br>di dashboard.'][i];
 }
 setPose(0);
 
 /* =========================================================
-   6. Animasi (GSAP lokal). Preloader, adegan foto penuh dengan lapisan cutout
-   (parallax), jeda yang memunculkan kata-kata, cara kerja yang menempel.
-   Jika pengunjung memilih "kurangi gerak", semuanya tampil diam.
-   ========================================================= */
-const root = document.documentElement;
-function endIntro() {
-  root.classList.remove('intro');
-  try { sessionStorage.setItem('er-intro', '1'); } catch (e) { /* abaikan */ }
-}
-
-/* =========================================================
-   Potongan foto: [kiri, atas, lebar, tinggi (dalam %), kecepatan parallax]
+   5. Potongan foto (adegan "tiga janji"): [kiri, atas, lebar, tinggi %, kecepatan]
    ========================================================= */
 const SLICE_LAYOUTS = {
-  a: [[0, 0, 38, 56, .35], [38, 0, 34, 42, 1], [72, 0, 28, 62, .55], [0, 56, 24, 44, 1.25], [24, 42, 48, 58, .15], [72, 62, 28, 38, .9]],
-  b: [[0, 0, 56, 48, .6], [56, 0, 44, 32, .2], [56, 32, 44, 68, 1.1], [0, 48, 30, 52, .3], [30, 48, 26, 52, 1.35]],
-  c: [[0, 0, 30, 100, .9], [30, 0, 40, 58, .2], [30, 58, 40, 42, 1.2], [70, 0, 30, 46, .5], [70, 46, 30, 54, .1]]
+  a: [[0, 0, 38, 56, .35], [38, 0, 34, 42, 1], [72, 0, 28, 62, .55], [0, 56, 24, 44, 1.25], [24, 42, 48, 58, .15], [72, 62, 28, 38, .9]]
 };
 function buildSlices(scene) {
   const layout = SLICE_LAYOUTS[scene.dataset.slices];
-  const img = scene.querySelector('.scene-bg img');
+  const img = scene.querySelector('.st-bg img');
   if (!layout || !img) return [];
   const wrap = document.createElement('div');
   wrap.className = 'slices';
   wrap.setAttribute('aria-hidden', 'true');
-  const gap = 5; // px, setengah celah antar potongan
   const pieces = layout.map(([l, t, w, h, speed]) => {
     const piece = document.createElement('div');
     piece.className = 'slice';
     piece.dataset.speed = speed;
-    piece.style.clipPath = `inset(calc(${t}% + ${gap}px) calc(${100 - l - w}% + ${gap}px) calc(${100 - t - h}% + ${gap}px) calc(${l}% + ${gap}px))`;
+    piece.style.clipPath = `inset(calc(${t}% + 5px) calc(${100 - l - w}% + 5px) calc(${100 - t - h}% + 5px) calc(${l}% + 5px))`;
     const copy = document.createElement('img');
     copy.src = img.currentSrc || img.src;
     copy.alt = '';
-    copy.decoding = 'async';
     piece.append(copy);
     wrap.append(piece);
     return piece;
@@ -245,102 +216,144 @@ function buildSlices(scene) {
   return pieces;
 }
 
+/* =========================================================
+   6. Animasi GSAP. Semua mati jika pengunjung memilih "kurangi gerak".
+   ========================================================= */
+function endIntro() {
+  root.classList.remove('intro');
+  try { sessionStorage.setItem('er-intro', '1'); } catch (e) { /* abaikan */ }
+}
+const speedOf = el => parseFloat(el.dataset.speed) || 1;
+
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    // --- Preloader lalu intro hero
+    const hero = document.querySelector('.st-hero');
+
+    // --- Pembuka: preloader, lalu lapisan cutout masuk satu per satu
     const heroIntro = () => {
-      const tl = gsap.timeline();
-      tl.from('.scene-hero .cut', { opacity: 0, scale: .6, duration: .9, stagger: .07, ease: 'back.out(1.6)' })
-        .from('h1 .line > span', { yPercent: 110, duration: 1, stagger: .12, ease: 'power4.out' }, .1)
-        .from('.hero-in', { y: 24, opacity: 0, duration: .9, stagger: .08, ease: 'power3.out' }, .4);
-      return tl;
+      if (!hero) return gsap.from('.page-hero-copy > *', { y: 30, opacity: 0, duration: .9, stagger: .08, ease: 'power3.out' });
+      return gsap.timeline()
+        .from('.st-hero .bg-img', { scale: 1.35, duration: 2, ease: 'power3.out' })
+        .from('.cut-stack', { yPercent: 60, opacity: 0, duration: 1.4, ease: 'power3.out' }, .1)
+        .from('.cut-shard', { xPercent: 40, yPercent: -20, rotation: 8, opacity: 0, duration: 1.5, ease: 'power3.out' }, .15)
+        .from('.cut-pump', { yPercent: 80, opacity: 0, duration: 1.3, ease: 'power3.out' }, .3)
+        .from('.st-hero .cut-leaf', { scale: 0, rotation: -90, duration: 1, stagger: .1, ease: 'back.out(1.7)' }, .5)
+        .from('h1 .line > span', { yPercent: 110, duration: 1, stagger: .12, ease: 'power4.out' }, .2)
+        .from('.hero-in', { y: 24, opacity: 0, duration: .9, stagger: .08, ease: 'power3.out' }, .55);
     };
     const pre = document.querySelector('.preloader');
-    if (root.classList.contains('intro')) {
+    if (pre && root.classList.contains('intro')) {
       gsap.set(pre, { animation: 'none' });
-      const wait = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 900))]);
-      Promise.all([wait, new Promise(r => setTimeout(r, 700))]).then(() => {
-        gsap.timeline({ onComplete: endIntro })
-          .to('.pre-inner', { y: -20, opacity: 0, duration: .35, ease: 'power2.in' })
-          .to(pre, { yPercent: -100, duration: .8, ease: 'power4.inOut' })
-          .add(heroIntro(), '-=.45');
-      });
+      Promise.all([
+        Promise.race([document.fonts ? document.fonts.ready : null, new Promise(r => setTimeout(r, 900))]),
+        new Promise(r => setTimeout(r, 700))
+      ]).then(() => gsap.timeline({ onComplete: endIntro })
+        .to('.pre-inner', { y: -20, opacity: 0, duration: .35, ease: 'power2.in' })
+        .to(pre, { yPercent: -100, duration: .8, ease: 'power4.inOut' })
+        .add(heroIntro(), '-=.45'));
     } else {
+      endIntro();
       heroIntro();
     }
 
-    // --- Parallax: foto dipotong-potong, tiap potongan bergerak beda kecepatan.
-    //     Cutout hiasan (daun, Si Adem) ikut bergerak di lapisan atasnya.
-    gsap.utils.toArray('.scene').forEach(scene => {
-      const isHero = scene.classList.contains('scene-hero');
-      const range = { trigger: scene, start: isHero ? 'top top' : 'top bottom', end: 'bottom top', scrub: true };
-      const pieces = buildSlices(scene);
-      pieces.forEach(piece => {
-        const speed = parseFloat(piece.dataset.speed);
-        gsap.fromTo(piece, { y: isHero ? 0 : speed * 90 }, { y: -speed * 160, ease: 'none', scrollTrigger: range });
-        if (isHero) gsap.from(piece, { opacity: 0, scale: 1.06, duration: 1.2, delay: .1 + speed * .2, ease: 'power3.out' });
-      });
-      scene.querySelectorAll('.cut').forEach(cut => {
-        const speed = parseFloat(cut.dataset.speed) || 1;
-        gsap.fromTo(cut, { y: isHero ? 0 : speed * 120 }, { y: -speed * 220, rotation: (speed - 1) * 14, ease: 'none', scrollTrigger: range });
-      });
-      if (isHero) {
-        gsap.to('.scene-copy', { y: -120, opacity: 0, ease: 'none', scrollTrigger: { trigger: scene, start: 'top top', end: 'bottom 30%', scrub: true } });
-      } else {
-        gsap.from(scene.querySelector('.scene-card'), { y: 120, opacity: 0, ease: 'none', scrollTrigger: { trigger: scene, start: 'top 85%', end: 'top 15%', scrub: true } });
-      }
-    });
+    // --- Pembuka saat di-scroll: menempel, lapisan bergerak beda kecepatan (parallax kedalaman)
+    if (hero) {
+      gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: '+=110%', pin: true, scrub: true } })
+        .to('.st-hero .bg-img', { scale: 1.25, yPercent: -4, ease: 'none' }, 0)
+        .to('.cut-stack', { yPercent: -70, ease: 'none' }, 0)
+        .to('.cut-shard', { yPercent: -45, xPercent: 18, rotation: 6, ease: 'none' }, 0)
+        .to('.cut-pump', { yPercent: -120, scale: 1.5, xPercent: -20, ease: 'none' }, 0)
+        .to('.lf1', { y: -420, rotation: 120, ease: 'none' }, 0)
+        .to('.lf2', { y: -300, rotation: -90, ease: 'none' }, 0)
+        .to('.st-copy', { yPercent: -40, opacity: 0, ease: 'none' }, 0)
+        .to('.scroll-hint', { opacity: 0, duration: .1 }, 0);
+    }
 
-    // --- Jeda: cutout kecil menempel di layar, ruang kosong, lalu kata-kata muncul satu per satu
+    // --- Jeda: cutout kecil menempel di tengah layar kosong, lalu kata muncul satu per satu
     gsap.utils.toArray('.pause').forEach(pause => {
       const lines = pause.querySelectorAll('.p-line');
-      const tl = gsap.timeline({ scrollTrigger: { trigger: pause, start: 'top top', end: '+=' + (90 + lines.length * 35) + '%', pin: true, scrub: .5 } });
-      tl.fromTo(pause.querySelector('.pause-cut'), { scale: 1.8, rotation: -8 }, { scale: 1, rotation: 0, duration: 1, ease: 'power2.out' })
-        .to({}, { duration: .5 }) // ruang kosong sebentar
+      gsap.timeline({ scrollTrigger: { trigger: pause, start: 'top top', end: '+=' + (90 + lines.length * 35) + '%', pin: true, scrub: .5 } })
+        .fromTo(pause.querySelector('.pause-cut'), { scale: 2.2, rotation: -10, y: 120 }, { scale: 1, rotation: 0, y: 0, duration: 1, ease: 'power2.out' })
+        .to({}, { duration: .5 })
         .fromTo(lines, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .6, stagger: .6, ease: 'power2.out' })
         .to({}, { duration: .6 });
     });
 
-    // --- Foto "Untuk siapa" melebar dari kartu jadi selebar layar
-    gsap.fromTo('.wide-media .media-clip', { clipPath: 'inset(6% 8% 6% 8% round 40px)' }, {
-      clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
-      scrollTrigger: { trigger: '.wide-media', start: 'top 90%', end: 'top 10%', scrub: .6 }
+    // --- Masalah: potongan gedung dan fasad melayang beda kecepatan
+    document.querySelectorAll('.st-split').forEach(sec => {
+      const range = { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true };
+      gsap.fromTo('.split-shard', { yPercent: 18, rotation: -4 }, { yPercent: -22, rotation: 3, ease: 'none', scrollTrigger: range });
+      gsap.fromTo('.split-stack', { yPercent: 60 }, { yPercent: -60, ease: 'none', scrollTrigger: range });
+      gsap.fromTo('.lf3', { y: 120, rotation: 0 }, { y: -260, rotation: 140, ease: 'none', scrollTrigger: range });
+      gsap.from('.split-copy > *', { y: 50, opacity: 0, stagger: .1, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 60%', once: true } });
     });
 
-    // --- Judul besar lain muncul halus sekali
+    // --- Tiga janji: fasad dipotong-potong, potongan bergeser; kalimat berganti sambil menempel
+    document.querySelectorAll('.st-pillars').forEach(sec => {
+      const pieces = buildSlices(sec);
+      const pillars = sec.querySelectorAll('.pillar');
+      sec.classList.add('js-pillars');
+      const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=260%', pin: true, scrub: .6 } });
+      pieces.forEach(p => tl.fromTo(p, { y: speedOf(p) * 110 }, { y: -speedOf(p) * 110, ease: "none", duration: 3 }, 0));
+      tl.fromTo('.cut-pump2', { yPercent: 40 }, { yPercent: -160, rotation: -6, ease: 'none', duration: 3 }, 0)
+        .fromTo('.lf4', { y: 100 }, { y: -500, rotation: 200, ease: 'none', duration: 3 }, 0);
+      gsap.set(pillars, { opacity: 0, y: 60 });
+      pillars.forEach((p, i) => {
+        tl.to(p, { opacity: 1, y: 0, duration: .35, ease: 'power2.out' }, i * 1 + .05);
+        if (i < pillars.length - 1) tl.to(p, { opacity: 0, y: -60, duration: .3, ease: 'power2.in' }, i * 1 + .75);
+      });
+      tl.from('.pillars-link', { opacity: 0, duration: .3 }, 2.3);
+    });
+
+    // --- Penutup: heat pump dan daun melayang
+    document.querySelectorAll('.st-end').forEach(sec => {
+      const range = { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true };
+      sec.querySelectorAll('.cut').forEach(c => gsap.fromTo(c, { y: speedOf(c) * 120 }, { y: -speedOf(c) * 200, rotation: (speedOf(c) - 1) * 30, ease: 'none', scrollTrigger: range }));
+      gsap.from('.end-copy > *', { y: 50, opacity: 0, stagger: .1, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 60%', once: true } });
+    });
+
+    // --- Latar halaman dalam bergeser pelan
+    if (document.querySelector('.page-hero')) {
+      gsap.to('.page-hero .bg-img', { yPercent: 12, scale: 1.1, ease: 'none', scrollTrigger: { trigger: '.page-hero', start: 'top top', end: 'bottom top', scrub: true } });
+    }
+
+    // --- Judul dan isi lain muncul halus sekali
     gsap.utils.toArray('.reveal').forEach(node => gsap.from(node, {
       y: 28, opacity: 0, duration: .9, ease: 'power3.out',
       scrollTrigger: { trigger: node, start: 'top 88%', once: true }
     }));
 
-    ScrollTrigger.create({
-      trigger: '.dashboard', start: 'top 75%', once: true,
-      onEnter: () => renderChart(document.querySelector('[data-period].active').dataset.period, true)
+    if (document.querySelector('.dashboard')) {
+      ScrollTrigger.create({
+        trigger: '.dashboard', start: 'top 75%', once: true,
+        onEnter: () => renderChart(document.querySelector('[data-period].active').dataset.period, true)
+      });
+    }
+  });
+
+  // Cara kerja: menempel di desktop, Si Adem ganti pose per langkah
+  if (mascotWrap) {
+    mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
+      const how = document.querySelector('.how');
+      how.classList.add('is-pinned');
+      ScrollTrigger.create({
+        trigger: '#cara-kerja', start: 'top top', end: '+=140%', pin: true,
+        onUpdate: self => setPose(Math.min(2, Math.floor(self.progress * 3)))
+      });
+      return () => { how.classList.remove('is-pinned'); setPose(0); };
     });
-  });
-
-  // --- Cara kerja menempel di desktop; Si Adem berganti pose tiap langkah
-  mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
-    const how = document.querySelector('.how');
-    how.classList.add('is-pinned');
-    ScrollTrigger.create({
-      trigger: '#cara-kerja', start: 'top top', end: '+=140%', pin: true,
-      onUpdate: self => setPose(Math.min(2, Math.floor(self.progress * 3)))
+    mm.add('(max-width: 900px), (prefers-reduced-motion: reduce)', () => {
+      howSteps.forEach((li, i) => ScrollTrigger.create({
+        trigger: li, start: 'top 60%', end: 'bottom 60%',
+        onToggle: self => { if (self.isActive) setPose(i); }
+      }));
     });
-    return () => { how.classList.remove('is-pinned'); setPose(0); };
-  });
+  }
 
-  // Di HP: pose berganti saat langkah melewati tengah layar
-  mm.add('(max-width: 900px), (prefers-reduced-motion: reduce)', () => {
-    howSteps.forEach((li, i) => ScrollTrigger.create({
-      trigger: li, start: 'top 60%', end: 'bottom 60%',
-      onToggle: self => { if (self.isActive) setPose(i); }
-    }));
-  });
-
+  mm.add('(prefers-reduced-motion: reduce)', () => { endIntro(); });
   window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 } else {
   endIntro();

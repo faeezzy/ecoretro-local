@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Cara kerja — EcoRetro</title>
+  <meta name="description" content="Tiga langkah bersama EcoRetro: ceritakan kondisi kos, terima laporan dan prioritas, lalu perbaiki dan pantau hasilnya.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="EcoRetro">
+  <meta property="og:title" content="Cara kerja — EcoRetro">
+  <meta property="og:description" content="Tiga langkah bersama EcoRetro: ceritakan kondisi kos, terima laporan dan prioritas, lalu perbaiki dan pantau hasilnya.">
+  <meta property="og:image" content="https://ecoretro-local.vercel.app/assets/og-image.png">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="styles.css">
+  
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="page-cara">
+<a class="skip" href="#main">Lewati navigasi</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="topbar">
+  <nav class="nav wrap" aria-label="Navigasi utama">
+    <a class="logo" href="index.html" aria-label="EcoRetro, ke beranda"><img src="assets/icon.svg" alt="" width="22" height="24"><span>EcoRetro</span></a>
+    <div class="links" id="navlinks">
+      <a href="index.html">Beranda</a>
+      <a href="cara-kerja.html" aria-current="page" class="active">Cara kerja</a>
+      <a href="layanan.html">Yang kami kerjakan</a>
+      <a href="konsultasi.html#faq">FAQ</a>
+      <a class="btn btn-primary links-cta" href="konsultasi.html">Jadwalkan konsultasi</a>
+    </div>
+    <a class="btn btn-primary btn-sm nav-cta" href="konsultasi.html">Konsultasi</a>
+    <button class="menu" aria-expanded="false" aria-controls="navlinks" aria-label="Buka menu"><svg><use href="#i-menu"/></svg></button>
+  </nav>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="page-hero-bg" aria-hidden="true"><img class="bg-img" src="assets/photos/fasad.webp" alt="" width="1920" height="1080" decoding="async"></div>
+  <div class="wrap page-hero-copy">
+    <p class="eyebrow">Cara kerja</p>
+    <h1>Begini cara<br>kami bekerja.</h1>
+    <p class="lead">Dari percakapan pertama sampai hasil yang bisa Anda lihat sendiri di dashboard.</p>
+  </div>
+</section>
+<section class="section" id="cara-kerja">
+  <div class="wrap how">
+    <div class="mascot-wrap" data-pose="1">
+      <div class="bubble" aria-hidden="true">Halo! Saya Si Adem.<br>Ceritakan kos Anda.</div>
+      <svg class="mascot" viewBox="0 0 260 200" role="img" aria-label="Si Adem, maskot EcoRetro berbentuk unit AC yang tersenyum">
+        <path class="leaf" d="M130 34c-2-16 8-28 26-30-1 17-11 28-26 30z" fill="#34C759"/>
+        <path d="M130 34c4-8 10-14 18-20" stroke="#137A3E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- pose 1: melambai -->
+        <g class="pose pose-1"><g class="wave"><path d="M218 92l24-30" stroke="#1D1D1F" stroke-width="4" stroke-linecap="round"/><circle cx="245" cy="56" r="10" fill="#fff" stroke="#1D1D1F" stroke-width="4"/></g></g>
+        <!-- pose 2: pegang papan catatan -->
+        <g class="pose pose-2"><path d="M42 96l-14 8" stroke="#1D1D1F" stroke-width="4" stroke-linecap="round"/><rect x="2" y="82" width="32" height="44" rx="5" fill="#fff" stroke="#1D1D1F" stroke-width="3.5"/><rect x="11" y="77" width="14" height="8" rx="2" fill="#137A3E"/><path d="M9 97l3 3 5-6M9 109l3 3 5-6" stroke="#137A3E" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 98h8M20 110h8" stroke="#86868B" stroke-width="2.5" stroke-linecap="round"/></g>
+        <!-- pose 3: acung jempol -->
+        <g class="pose pose-3"><path d="M218 100l18-6" stroke="#1D1D1F" stroke-width="4" stroke-linecap="round"/><rect x="236" y="62" width="11" height="26" rx="5.5" fill="#fff" stroke="#1D1D1F" stroke-width="4"/><rect x="232" y="82" width="24" height="22" rx="7" fill="#fff" stroke="#1D1D1F" stroke-width="4"/></g>
+        <rect x="40" y="38" width="180" height="92" rx="30" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4"/>
+        <rect x="64" y="106" width="132" height="8" rx="4" fill="#E8E8ED"/>
+        <g class="eyes"><ellipse cx="102" cy="76" rx="7" ry="9" fill="#1D1D1F"/><ellipse cx="158" cy="76" rx="7" ry="9" fill="#1D1D1F"/></g>
+        <circle cx="86" cy="92" r="8" fill="#FFB3A7" opacity=".8"/><circle cx="174" cy="92" r="8" fill="#FFB3A7" opacity=".8"/>
+        <path d="M118 90q12 12 24 0" stroke="#1D1D1F" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <g class="breeze" stroke="#5AC8FA" stroke-width="4" stroke-linecap="round" fill="none">
+          <path d="M80 146q10 10 0 22"/><path d="M130 146q10 12 0 28"/><path d="M180 146q10 10 0 22"/>
+        </g>
+      </svg>
+    </div>
+    <div class="how-copy">
+      <h2 class="reveal">Tiga langkah.<br>Tanpa ribet.</h2>
+      <ol class="steps">
+        <li class="step"><span class="step-num" aria-hidden="true">1</span><div><h3>Ceritakan kondisi kos Anda</h3><p>Jumlah kamar ber-AC, cara bayar listrik, dan anggaran yang tersedia.</p></div></li>
+        <li class="step"><span class="step-num" aria-hidden="true">2</span><div><h3>Terima laporan dan prioritas</h3><p>Daftar AC per kamar, rincian pemakaian, dan pilihan perbaikan beserta perkiraan biayanya.</p></div></li>
+        <li class="step"><span class="step-num" aria-hidden="true">3</span><div><h3>Perbaiki dan pantau</h3><p>Kerjakan yang disepakati, lalu lihat hasilnya di dashboard.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="section gray">
+  <div class="wrap timeline">
+    <h2 class="reveal">Yang Anda alami, minggu demi minggu.</h2>
+    <ol class="tl">
+      <li class="reveal"><b>Hari pertama</b><p>Konsultasi lewat WhatsApp atau telepon. Kami tanya jumlah kamar ber-AC, cara bayar listrik, dan anggaran.</p></li>
+      <li class="reveal"><b>Kunjungan audit</b><p>Kami datang ke kos Anda, memeriksa AC tiap kamar, meteran, dan sumber panas bangunan.</p></li>
+      <li class="reveal"><b>Laporan tertulis</b><p>Anda menerima temuan, daftar prioritas, dan pilihan perbaikan beserta perkiraan biayanya.</p></li>
+      <li class="reveal"><b>Perbaikan</b><p>Hanya yang Anda setujui yang dikerjakan, boleh bertahap.</p></li>
+      <li class="reveal"><b>Pemantauan</b><p>Pemakaian kWh harian terlihat di dashboard web untuk membandingkan sebelum dan sesudah.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="section cta-band">
+  <div class="wrap center">
+    <h2 class="reveal">Siap mulai?</h2>
+    <div class="actions"><a class="btn btn-primary btn-lg" href="konsultasi.html">Jadwalkan konsultasi</a><a class="link-more" href="layanan.html">Lihat yang kami kerjakan <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="logo" href="index.html"><img src="assets/icon.svg" alt="" width="20" height="22"><span>EcoRetro</span></a>
+    <nav class="foot-links" aria-label="Tautan bawah"><a href="cara-kerja.html">Cara kerja</a><a href="layanan.html">Yang kami kerjakan</a><a href="konsultasi.html">Konsultasi</a></nav>
+    <p>Prototipe konsep. Grafik memakai contoh data. Foto diolah dari Unsplash: Kévin JINER, Sergio Martins, I P.</p>
+  </div>
+</footer>
+</body>
+</html>

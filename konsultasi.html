@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Konsultasi — EcoRetro</title>
+  <meta name="description" content="Jadwalkan konsultasi awal tanpa biaya dengan EcoRetro untuk kos ber-AC Anda di Bandung.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="EcoRetro">
+  <meta property="og:title" content="Konsultasi — EcoRetro">
+  <meta property="og:description" content="Jadwalkan konsultasi awal tanpa biaya dengan EcoRetro untuk kos ber-AC Anda di Bandung.">
+  <meta property="og:image" content="https://ecoretro-local.vercel.app/assets/og-image.png">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="styles.css">
+  
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="page-konsultasi">
+<a class="skip" href="#main">Lewati navigasi</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="topbar">
+  <nav class="nav wrap" aria-label="Navigasi utama">
+    <a class="logo" href="index.html" aria-label="EcoRetro, ke beranda"><img src="assets/icon.svg" alt="" width="22" height="24"><span>EcoRetro</span></a>
+    <div class="links" id="navlinks">
+      <a href="index.html">Beranda</a>
+      <a href="cara-kerja.html">Cara kerja</a>
+      <a href="layanan.html">Yang kami kerjakan</a>
+      <a href="konsultasi.html#faq">FAQ</a>
+      <a class="btn btn-primary links-cta" href="konsultasi.html">Jadwalkan konsultasi</a>
+    </div>
+    <a class="btn btn-primary btn-sm nav-cta" href="konsultasi.html" aria-current="page">Konsultasi</a>
+    <button class="menu" aria-expanded="false" aria-controls="navlinks" aria-label="Buka menu"><svg><use href="#i-menu"/></svg></button>
+  </nav>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="page-hero-bg" aria-hidden="true"><img class="bg-img" src="assets/photos/fasad.webp" alt="" width="1920" height="1080" decoding="async"></div>
+  <div class="wrap page-hero-copy">
+    <p class="eyebrow">Konsultasi</p>
+    <h1>Mulai dari<br>satu percakapan.</h1>
+    <p class="lead">Isi data singkat ini. Kami hubungi Anda untuk konsultasi awal, tanpa biaya dan tanpa kewajiban.</p>
+  </div>
+</section>
+<section class="section gray" id="konsultasi">
+  <div class="wrap contact">
+    <ol class="mini-steps">
+      <li><b>1</b><span>Isi formulir</span></li>
+      <li><b>2</b><span>Kami hubungi lewat WhatsApp</span></li>
+      <li><b>3</b><span>Atur jadwal kunjungan audit</span></li>
+    </ol>
+    <form class="contact-form" id="consult-form" data-endpoint="" data-whatsapp="" novalidate>
+      <div class="field-row">
+        <div class="field"><label for="f-name">Nama</label><input id="f-name" name="nama" autocomplete="name" required></div>
+        <div class="field"><label for="f-phone">Nomor WhatsApp</label><input id="f-phone" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx" required></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="f-rooms">Jumlah kamar ber-AC</label><input id="f-rooms" name="kamar_ac" type="number" min="1" inputmode="numeric" placeholder="mis. 12"></div>
+        <div class="field"><label for="f-area">Lokasi kos</label><input id="f-area" name="lokasi" placeholder="mis. Dago, Bandung"></div>
+      </div>
+      <div class="field"><label for="f-need">Yang ingin dibahas</label>
+        <select id="f-need" name="kebutuhan">
+          <option>Tagihan listrik terasa terlalu besar</option>
+          <option>AC sering bermasalah atau sudah tua</option>
+          <option>Ingin memantau pemakaian listrik</option>
+          <option>Belum yakin, ingin konsultasi dulu</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-lg" type="submit">Kirim permintaan konsultasi</button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<section class="section" id="faq">
+  <div class="wrap faq-wrap">
+    <h2 class="reveal">Pertanyaan umum.</h2>
+    <div class="faq-list">
+      <details><summary>Apakah harus renovasi besar?<span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p>Tidak selalu. Lingkup pekerjaan mengikuti hasil pemeriksaan. Langkah awal bisa berupa perawatan perangkat atau perubahan operasional, sebelum mempertimbangkan pekerjaan yang lebih besar.</p></details>
+      <details><summary>Berapa besar penghematannya?<span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p>Belum bisa dipastikan sebelum pemeriksaan. Potensi penghematan bergantung pada kondisi awal, tindakan yang dipilih, pola pemakaian, serta cuaca dan okupansi.</p></details>
+      <details><summary>Bagaimana model pembayarannya?<span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p>Layanan terdiri dari biaya audit, paket perangkat dan pemasangan sesuai kebutuhan, serta langganan monitoring. Harga dan lingkup pekerjaan ditentukan lewat penawaran tertulis.</p></details>
+      <details><summary>Apakah ini hanya aplikasi?<span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p>Bukan. EcoRetro adalah layanan pemeriksaan dan perbaikan properti. Dashboard web adalah alat pemantauannya, sementara pekerjaan lapangan tetap jadi bagian utama.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="logo" href="index.html"><img src="assets/icon.svg" alt="" width="20" height="22"><span>EcoRetro</span></a>
+    <nav class="foot-links" aria-label="Tautan bawah"><a href="cara-kerja.html">Cara kerja</a><a href="layanan.html">Yang kami kerjakan</a><a href="konsultasi.html">Konsultasi</a></nav>
+    <p>Prototipe konsep. Grafik memakai contoh data. Foto diolah dari Unsplash: Kévin JINER, Sergio Martins, I P.</p>
+  </div>
+</footer>
+</body>
+</html>
