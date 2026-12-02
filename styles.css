@@ -493,18 +493,14 @@ details p{padding:0 48px 24px 0;color:var(--muted)}
 .st-pillars .slices{inset:-20% 0}
 .pc-wall{width:clamp(170px,17vw,250px);height:auto;filter:drop-shadow(0 18px 28px #00000038)}
 
-/* Jeda: potongan foto tambahan yang melayang di pinggir (parallax) */
-.pause-stage{position:relative;overflow:hidden}
-.pause-cut,.pause-text{position:relative;z-index:1}
-.pause-floats{position:absolute;inset:0;pointer-events:none;z-index:0}
-.pf{position:absolute;height:auto;filter:drop-shadow(0 18px 28px #00000033)}
-.pf-tumpuk{width:clamp(130px,15vw,230px);left:6%;top:14%}
-.pf-unit{width:clamp(84px,9vw,140px);right:9%;bottom:16%}
-.pf-jendela{width:clamp(110px,13vw,200px);right:7%;top:16%}
-.pf-teralis{width:clamp(150px,19vw,290px);left:5%;bottom:14%}
-@media (max-width:760px){
-  .pf-tumpuk{width:96px;left:-14px;top:9%}
-  .pf-unit{width:74px;right:4px;bottom:5%}
-  .pf-jendela{width:88px;right:-12px;top:8%}
-  .pf-teralis{width:130px;left:-18px;bottom:5%}
-}
+/* Jeda: 2-3 potongan foto ditumpuk jadi satu gugus, tiap lapis melayang beda kecepatan */
+.cluster{display:block;position:relative;width:clamp(280px,36vw,500px);aspect-ratio:500/360}
+.cl-fix{width:clamp(260px,32vw,440px);aspect-ratio:440/380}
+.cl-item{position:absolute;display:block}
+.cl-item img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 28px #00000038)}
+.cl-ac .cl-1{width:40%;left:0;top:4%}
+.cl-ac .cl-2{width:56%;left:30%;top:16%}
+.cl-ac .cl-3{width:26%;left:70%;top:62%}
+.cl-fix .cl-1{width:42%;left:4%;top:8%}
+.cl-fix .cl-2{width:17%;left:43%;top:0}
+.cl-fix .cl-3{width:60%;left:32%;top:66%}

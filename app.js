@@ -277,17 +277,16 @@ if (window.gsap && window.ScrollTrigger) {
       const lines = pause.querySelectorAll('.p-line');
       const tl = gsap.timeline({ scrollTrigger: { trigger: pause, start: 'top top', end: '+=' + (90 + lines.length * 35) + '%', pin: true, scrub: .5 } });
       tl
-        .fromTo(pause.querySelector('.pause-cut'), { scale: 2.2, rotation: -4, y: 120 }, { scale: 1, rotation: 0, y: 0, duration: 1, ease: 'power2.out' })
+        .fromTo(pause.querySelector('.pause-cut'), { scale: 1.7, rotation: -4, y: 120 }, { scale: 1, rotation: 0, y: 0, duration: 1, ease: 'power2.out' })
         .to({}, { duration: .5 })
         .fromTo(lines, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .6, stagger: .6, ease: 'power2.out' })
         .to({}, { duration: .6 });
-      // potongan foto di pinggir: tiap potongan bergerak beda kecepatan sepanjang jeda
+      // gugus potongan: tiap lapis bergeser beda kecepatan (parallax) + mengambang pelan
       const total = tl.duration();
-      pause.querySelectorAll('.pf').forEach((el, i) => {
+      pause.querySelectorAll('.cl-item').forEach((el, i) => {
         const sp = parseFloat(el.dataset.speed) || 1;
-        const dir = i % 2 ? 1 : -1;
-        tl.fromTo(el, { y: sp * 160, rotation: dir * 6 }, { y: -sp * 160, rotation: -dir * 3, ease: 'none', duration: total }, 0)
-          .fromTo(el, { opacity: 0 }, { opacity: 1, duration: .35, ease: 'none' }, 0);
+        tl.fromTo(el, { y: sp * 45 }, { y: -sp * 45, ease: 'none', duration: total }, 0);
+        gsap.to(el.querySelector('img'), { y: i % 2 ? 8 : -10, rotation: i % 2 ? -1.2 : 1.2, duration: 2.6 + i * .5, ease: 'sine.inOut', yoyo: true, repeat: -1 });
       });
     });
 
