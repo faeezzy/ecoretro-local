@@ -171,15 +171,106 @@ form.querySelectorAll('[required]').forEach(input =>
   input.addEventListener('input', () => input.removeAttribute('aria-invalid')));
 
 /* =========================================================
-   4. Animasi secukupnya (GSAP lokal): intro hero, judul muncul halus, garis grafik.
-   Tidak ada parallax. Maskot bergerak lewat CSS.
+   4. Header: sembunyi saat scroll ke bawah, muncul saat scroll ke atas
    ========================================================= */
+const topbar = document.querySelector('.topbar');
+let lastY = window.scrollY;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const goingDown = y > lastY + 4, goingUp = y < lastY - 4;
+  if (goingDown && y > 140 && !links.classList.contains('open')) topbar.classList.add('is-hidden');
+  else if (goingUp || y <= 140) topbar.classList.remove('is-hidden');
+  if (goingDown || goingUp) lastY = y;
+}, { passive: true });
+
+/* =========================================================
+   5. Si Adem: pose ikut langkah yang sedang dibaca
+   ========================================================= */
+const mascotWrap = document.querySelector('.mascot-wrap');
+const bubble = mascotWrap.querySelector('.bubble');
+const howSteps = [...document.querySelectorAll('.steps .step')];
+const bubbles = ['Halo! Saya Si Adem.<br>Ceritakan kos Anda.', 'Semua AC per kamar<br>saya catat.', 'Sip! Hasilnya kelihatan<br>di dashboard.'];
+let currentPose = 0;
+function setPose(i) {
+  if (i === currentPose) return;
+  currentPose = i;
+  mascotWrap.dataset.pose = String(i + 1);
+  howSteps.forEach((li, n) => li.classList.toggle('is-active', n === i));
+  bubble.innerHTML = bubbles[i];
+}
+setPose(0);
+
+/* =========================================================
+   6. Animasi (GSAP lokal). Sekitar lima momen: preloader, judul hero per baris,
+   foto hero yang membuka, kalimat yang terisi warna, kartu layanan bertirai,
+   cara kerja yang menempel. Tanpa parallax dan tanpa animasi per kata.
+   Jika pengunjung memilih "kurangi gerak", semuanya tampil diam.
+   ========================================================= */
+const root = document.documentElement;
+function endIntro() {
+  root.classList.remove('intro');
+  try { sessionStorage.setItem('er-intro', '1'); } catch (e) { /* abaikan */ }
+}
+
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    gsap.from('.hero-in', { y: 24, opacity: 0, duration: 1, stagger: .08, ease: 'power3.out' });
+  const mm = gsap.matchMedia();
 
-    // Muncul halus satu kali saat masuk layar (hanya judul besar & angka)
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    // --- Preloader lalu intro hero
+    const heroIntro = () => {
+      const tl = gsap.timeline();
+      tl.from('h1 .line > span', { yPercent: 110, duration: 1, stagger: .12, ease: 'power4.out' })
+        .from('.hero-in', { y: 24, opacity: 0, duration: .9, stagger: .08, ease: 'power3.out' }, '-=.7');
+      return tl;
+    };
+    const pre = document.querySelector('.preloader');
+    if (root.classList.contains('intro')) {
+      gsap.set(pre, { animation: 'none' });
+      const wait = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 900))]);
+      Promise.all([wait, new Promise(r => setTimeout(r, 700))]).then(() => {
+        gsap.timeline({ onComplete: endIntro })
+          .to('.pre-inner', { y: -20, opacity: 0, duration: .35, ease: 'power2.in' })
+          .to(pre, { yPercent: -100, duration: .8, ease: 'power4.inOut' })
+          .add(heroIntro(), '-=.45');
+      });
+    } else {
+      heroIntro();
+    }
+
+    // --- Foto hero membuka dari kotak lebih kecil saat di-scroll
+    gsap.fromTo('.hero-media .media-clip', { clipPath: 'inset(0% 9% 0% 9% round 40px)' }, {
+      clipPath: 'inset(0% 0% 0% 0% round 28px)', ease: 'none',
+      scrollTrigger: { trigger: '.hero-media', start: 'top 95%', end: 'top 25%', scrub: .6 }
+    });
+    gsap.fromTo('.hero-media img', { scale: 1.18 }, {
+      scale: 1, ease: 'none',
+      scrollTrigger: { trigger: '.hero-media', start: 'top 95%', end: 'bottom top', scrub: .6 }
+    });
+
+    // --- Kalimat besar terisi warna baris demi baris mengikuti scroll
+    gsap.utils.toArray('.st-line').forEach(line => gsap.fromTo(line, { color: '#AEAEB2' }, {
+      color: '#1D1D1F', ease: 'none',
+      scrollTrigger: { trigger: line, start: 'top 80%', end: 'top 50%', scrub: true }
+    }));
+
+    // --- Kartu layanan: tirai membuka + foto mengecil pelan
+    gsap.utils.toArray('.svc').forEach(card => {
+      const clip = card.querySelector('.media-clip');
+      const inner = clip.querySelector('img, .dashboard');
+      const tl = gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 80%', once: true } });
+      tl.fromTo(clip, { clipPath: 'inset(100% 0% 0% 0% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.1, ease: 'power4.inOut' })
+        .from(inner, { scale: 1.2, duration: 1.4, ease: 'power3.out' }, 0)
+        .from(card.querySelector('.svc-body'), { y: 30, opacity: 0, duration: .8, ease: 'power3.out' }, .5);
+    });
+
+    // --- Foto "Untuk siapa" melebar dari kartu jadi selebar layar
+    gsap.fromTo('.wide-media .media-clip', { clipPath: 'inset(6% 8% 6% 8% round 40px)' }, {
+      clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
+      scrollTrigger: { trigger: '.wide-media', start: 'top 90%', end: 'top 10%', scrub: .6 }
+    });
+
+    // --- Judul besar lain muncul halus sekali
     gsap.utils.toArray('.reveal').forEach(node => gsap.from(node, {
       y: 28, opacity: 0, duration: .9, ease: 'power3.out',
       scrollTrigger: { trigger: node, start: 'top 88%', once: true }
@@ -187,11 +278,30 @@ if (window.gsap && window.ScrollTrigger) {
 
     ScrollTrigger.create({
       trigger: '.dashboard', start: 'top 75%', once: true,
-      onEnter: () => {
-        const active = document.querySelector('[data-period].active').dataset.period;
-        renderChart(active, true);
-      }
+      onEnter: () => renderChart(document.querySelector('[data-period].active').dataset.period, true)
     });
   });
+
+  // --- Cara kerja menempel di desktop; Si Adem berganti pose tiap langkah
+  mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
+    const how = document.querySelector('.how');
+    how.classList.add('is-pinned');
+    ScrollTrigger.create({
+      trigger: '#cara-kerja', start: 'top top', end: '+=140%', pin: true,
+      onUpdate: self => setPose(Math.min(2, Math.floor(self.progress * 3)))
+    });
+    return () => { how.classList.remove('is-pinned'); setPose(0); };
+  });
+
+  // Di HP: pose berganti saat langkah melewati tengah layar
+  mm.add('(max-width: 900px), (prefers-reduced-motion: reduce)', () => {
+    howSteps.forEach((li, i) => ScrollTrigger.create({
+      trigger: li, start: 'top 60%', end: 'bottom 60%',
+      onToggle: self => { if (self.isActive) setPose(i); }
+    }));
+  });
+
   window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+} else {
+  endIntro();
 }

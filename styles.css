@@ -59,6 +59,8 @@ svg{display:block}
 
 /* ---------- Navbar tipis (satu-satunya efek kaca) ---------- */
 .topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.8);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid #0000001a}
+.topbar{transition:transform .35s var(--ease)}
+.topbar.is-hidden:not(:focus-within){transform:translateY(-100%)}
 .nav{position:relative;display:flex;align-items:center;gap:8px;height:56px}
 .logo{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;letter-spacing:-.03em}
 .logo img{width:20px;height:auto}
@@ -72,13 +74,33 @@ svg{display:block}
 .menu:hover{background:var(--gray)}
 .menu:active{transform:scale(.93)}
 
+/* ---------- Preloader (sekali per kunjungan) ---------- */
+.preloader{display:none}
+.intro .preloader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#fff;animation:pre-failsafe .4s 3s forwards}
+.pre-inner{display:grid;justify-items:center;gap:14px}
+.pre-mascot{width:120px;height:auto}
+.pre-mascot .eyes{animation:blink 1.2s infinite}
+.pre-text{font-size:15px;font-weight:600;color:var(--muted)}
+@keyframes pre-failsafe{to{opacity:0;visibility:hidden}}
+
 /* ---------- Hero ---------- */
 .hero{padding:clamp(64px,10vw,120px) 0 clamp(64px,8vw,100px);overflow:hidden}
 .hero-inner{text-align:center}
 .eyebrow{font-size:17px;font-weight:600;color:var(--accent);margin-bottom:16px}
 .lead{max-width:620px;margin:24px auto 0;font-size:clamp(19px,2.2vw,24px);line-height:1.4;color:var(--muted);letter-spacing:-.015em}
 .actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;margin-top:36px}
-.product{margin-top:clamp(56px,8vw,88px)}
+.wrap-wide{width:min(1280px,100% - 32px);margin-inline:auto}
+.hero-media{position:relative;margin:clamp(56px,8vw,88px) 0 0}
+.hero-media .media-clip{aspect-ratio:16/8}
+.hero-media .credit{text-align:right}
+h1 .line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+h1 .line>span{display:inline-block}
+/* Stempel bulat berputar (hiasan) */
+.stamp{position:absolute;left:clamp(12px,4vw,48px);bottom:clamp(-40px,-3vw,-24px);width:clamp(120px,11vw,150px);height:auto;filter:drop-shadow(0 10px 20px #00000026);pointer-events:none}
+.stamp text{font:700 14px Inter,sans-serif;letter-spacing:.02em;fill:#137A3E;text-transform:uppercase}
+.stamp-ring{transform-origin:70px 70px;transform-box:view-box}
+@media (prefers-reduced-motion:no-preference){.stamp-ring{animation:spin 22s linear infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}
 .dashboard{max-width:860px;margin:0 auto;padding:clamp(20px,3vw,36px);border-radius:var(--r-lg);background:#fff;border:1px solid #0000000f;box-shadow:0 2px 6px #0000000a,0 40px 80px -30px #00000033}
 .dash-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .dash-title{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em}
@@ -108,6 +130,7 @@ svg{display:block}
 
 /* ---------- Satu pesan per layar ---------- */
 .statement{padding:clamp(64px,10vw,140px) 0}
+.st-line{display:inline}
 .big-statement{max-width:900px;margin:0 auto;text-align:center;font-size:clamp(30px,4.6vw,56px);line-height:1.12;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
 
 /* ---------- Angka besar ---------- */
@@ -121,19 +144,33 @@ svg{display:block}
 .head p{max-width:320px;font-size:19px;color:var(--muted)}
 .sub{max-width:620px;margin:24px auto 0;font-size:clamp(19px,2vw,22px);color:var(--muted);line-height:1.45}
 
-/* ---------- Bento layanan ---------- */
-.bento{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:16px}
-.tile{display:flex;flex-direction:column;gap:12px;padding:clamp(28px,3.4vw,40px);border-radius:var(--r-lg);background:#fff}
-.tile-big{grid-row:span 2}
-.tile-big h3{font-size:clamp(30px,3.4vw,40px);letter-spacing:-.035em}
+/* ---------- Layanan: kartu selebar layar, ditumpuk ---------- */
 .tile-step{font-size:14px;font-weight:600;color:var(--accent)}
-.tile p:not(.tile-step){color:var(--muted)}
-.tile-dark{background:var(--ink);color:#fff}
-.tile-dark .tile-step{color:#7EE2A2}
-.tile-dark p:not(.tile-step){color:#C7C7CC}
-.checklist{display:grid;gap:14px;margin-top:auto;padding-top:24px}
-.checklist li{display:flex;gap:12px;align-items:flex-start}
+.svc-list{display:grid;gap:clamp(48px,7vw,88px)}
+.svc{display:grid;gap:clamp(24px,3vw,36px)}
+.svc-media{margin:0}
+.media-clip{position:relative;overflow:hidden;border-radius:var(--r-lg);background:#E8E8ED}
+.media-clip img{display:block;width:100%;height:100%;object-fit:cover;will-change:transform}
+.svc-media .media-clip{aspect-ratio:2/1}
+.svc-media-dash .media-clip{aspect-ratio:auto;padding:clamp(16px,4vw,56px);background:linear-gradient(160deg,#E8F5EC,#F5F5F7 70%)}
+.svc-media-dash .dashboard{box-shadow:0 2px 6px #0000000a,0 30px 60px -30px #00000040}
+.credit{margin-top:10px;font-size:12px;color:var(--muted)}
+.credit a{text-decoration:underline;text-underline-offset:2px}
+.credit a:hover{color:var(--accent)}
+.svc-body{display:grid;grid-template-columns:1fr 1.2fr;gap:24px clamp(32px,6vw,80px);align-items:start}
+.svc h3{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.035em;margin-top:6px}
+.svc-text{font-size:19px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags li{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;cursor:default}
+.svc-more{margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.svc-more summary{min-height:60px;font-size:17px}
+.checklist{display:grid;gap:14px;padding:4px 0 24px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;color:var(--ink)}
 .checklist .ico-deco{margin-top:3px}
+/* Buka-tutup halus (Chrome/Edge baru; browser lain tetap buka-tutup biasa) */
+:root{interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:clip;transition:height .45s var(--ease),content-visibility .45s allow-discrete}
+details[open]::details-content{height:auto}
 
 /* ---------- Cara kerja + maskot ---------- */
 .how{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,96px);align-items:center}
@@ -141,25 +178,43 @@ svg{display:block}
 .mascot{width:min(300px,100%);height:auto}
 .bubble{position:absolute;top:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:12px 18px;border-radius:20px;background:#fff;font-size:15px;font-weight:600;line-height:1.35;text-align:center;box-shadow:0 8px 24px -12px #00000040}
 .bubble::after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
-.eyes{transform-origin:110px 76px;transform-box:view-box}
-.leaf{transform-origin:110px 34px;transform-box:view-box}
+.mascot .eyes{transform-origin:130px 76px;transform-box:view-box}
+.mascot .leaf{transform-origin:130px 34px;transform-box:view-box}
+.pre-mascot .eyes{transform-origin:110px 76px;transform-box:view-box}
+.pre-mascot .leaf{transform-origin:110px 34px;transform-box:view-box}
+.pose{opacity:0;transition:opacity .3s}
+[data-pose="1"] .pose-1,[data-pose="2"] .pose-2,[data-pose="3"] .pose-3{opacity:1}
+.wave{transform-origin:218px 92px;transform-box:view-box}
+.bubble{transition:opacity .25s}
 @media (prefers-reduced-motion:no-preference){
   .eyes{animation:blink 5s infinite}
   .leaf{animation:sway 3.2s ease-in-out infinite}
   .breeze path{stroke-dasharray:6 8;animation:breeze 1.4s linear infinite}
+  .wave{animation:wave 1.6s ease-in-out infinite}
 }
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 @keyframes breeze{to{stroke-dashoffset:-28}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
 .steps{display:grid;gap:28px;margin-top:40px}
 .steps li{display:flex;gap:18px;align-items:flex-start}
 .step-num{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;cursor:default}
 .steps h3{font-size:20px;margin-bottom:4px}
+.step-num{transition:background-color .3s,color .3s}
+.how.is-pinned .step:not(.is-active) .step-num{background:#E8E8ED;color:var(--ink)}
 .steps p{color:var(--muted)}
 
-/* ---------- Untuk siapa ---------- */
+/* ---------- Untuk siapa: foto besar ---------- */
+.wide{padding:clamp(24px,4vw,48px) 0}
+.wide-media{margin:0}
+.wide-media .media-clip{min-height:min(88vh,820px);border-radius:0;display:grid;place-items:center;background:#1D1D1F}
+.wide-media img{position:absolute;inset:0}
+.wide-media .media-clip::before{content:'';position:absolute;inset:0;z-index:1;background:#000000a3}
+.wide-copy{position:relative;z-index:2;width:min(900px,100% - 44px);padding:80px 0;text-align:center;color:#fff}
+.wide-copy .sub{color:#F2F2F7}
+.credit-on{position:absolute;z-index:2;right:16px;bottom:12px;margin:0;color:#F2F2F7}
 .fit-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:36px}
-.fit-chips li{padding:10px 18px;border-radius:999px;background:#fff;font-size:15px;font-weight:600;cursor:default}
+.fit-chips li{padding:10px 18px;border-radius:999px;background:#fff;color:var(--ink);font-size:15px;font-weight:600;cursor:default}
 
 /* ---------- FAQ ---------- */
 .faq-wrap{max-width:760px}
@@ -206,8 +261,10 @@ details p{padding:0 48px 24px 0;color:var(--muted)}
   .links-cta{display:inline-flex;margin-top:14px}
 }
 @media (max-width:700px){
-  .bento{grid-template-columns:1fr}
-  .tile-big{grid-row:auto}
+  .svc-body{grid-template-columns:1fr}
+  .svc-media:not(.svc-media-dash) .media-clip{aspect-ratio:4/3}
+  .hero-media .media-clip{aspect-ratio:4/5}
+  .hero-media .credit{text-align:left;padding-left:140px}
   .numbers-grid{grid-template-columns:1fr;gap:48px}
   .field-row{grid-template-columns:1fr}
   .stats{gap:8px}
