@@ -491,3 +491,4 @@ details p{padding:0 48px 24px 0;color:var(--muted)}
   .footer-inner{gap:12px}
 }
 .st-pillars .slices{inset:-20% 0}
+.pc-wall{width:clamp(170px,17vw,250px);height:auto;filter:drop-shadow(0 18px 28px #00000038)}

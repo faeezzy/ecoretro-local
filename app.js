@@ -276,7 +276,7 @@ if (window.gsap && window.ScrollTrigger) {
     gsap.utils.toArray('.pause').forEach(pause => {
       const lines = pause.querySelectorAll('.p-line');
       gsap.timeline({ scrollTrigger: { trigger: pause, start: 'top top', end: '+=' + (90 + lines.length * 35) + '%', pin: true, scrub: .5 } })
-        .fromTo(pause.querySelector('.pause-cut'), { scale: 2.2, rotation: -10, y: 120 }, { scale: 1, rotation: 0, y: 0, duration: 1, ease: 'power2.out' })
+        .fromTo(pause.querySelector('.pause-cut'), { scale: 2.2, rotation: -4, y: 120 }, { scale: 1, rotation: 0, y: 0, duration: 1, ease: 'power2.out' })
         .to({}, { duration: .5 })
         .fromTo(lines, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .6, stagger: .6, ease: 'power2.out' })
         .to({}, { duration: .6 });
